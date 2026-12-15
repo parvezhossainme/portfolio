@@ -1,3 +1,5 @@
+import { safeHttpUrl } from './url';
+
 export interface Post {
   id: string;
   title: string;
@@ -89,15 +91,18 @@ async function fetchHashnodePosts(posts: Post[]): Promise<void> {
 
     edges.forEach((edge: { node: HashnodePost }) => {
       const post = edge.node;
+      const url = safeHttpUrl(post.url);
+      if (!url) return;
+
       posts.push({
         id: `hashnode-${post.id}`,
         title: post.title,
         brief: post.brief,
         slug: post.slug,
-        url: post.url,
+        url,
         publishedAt: post.publishedAt,
         readTimeInMinutes: post.readTimeInMinutes,
-        coverImage: post.coverImage?.url,
+        coverImage: safeHttpUrl(post.coverImage?.url),
         tags: post.tags.map((tag) => ({ name: tag.name })),
         source: 'hashnode',
       });
@@ -123,18 +128,21 @@ async function fetchMediumPosts(posts: Post[]): Promise<void> {
     const items: MediumItem[] = data?.items || [];
 
     items.slice(0, 10).forEach((post, index) => {
+      const url = safeHttpUrl(post.link);
+      if (!url) return;
+
       const brief =
         post.description?.replace(/<[^>]*>/g, '').substring(0, 200) + '...';
 
       posts.push({
-        id: `medium-${index}-${post.link}`,
+        id: `medium-${index}-${url}`,
         title: post.title,
         brief: brief || 'No description available',
-        slug: post.link.split('/').pop() || '',
-        url: post.link,
+        slug: url.split('/').pop() || '',
+        url,
         publishedAt: post.pubDate,
         readTimeInMinutes: Math.ceil((post.description?.length || 0) / 200),
-        coverImage: extractImageFromContent(post.description),
+        coverImage: safeHttpUrl(extractImageFromContent(post.description)),
         tags: post.categories?.map((name) => ({ name })) || [],
         source: 'medium',
       });

@@ -8,6 +8,8 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
+import { siteConfig } from '@/config/site.config';
+import { safeHttpUrl } from '@/lib/url';
 import {
   Pagination,
   PaginationContent,
@@ -47,7 +49,9 @@ export function PostsGrid() {
         if (!response.ok) throw new Error('The writing feed is unavailable right now.');
 
         const data = (await response.json()) as Post[];
-        setPosts(Array.isArray(data) ? data : []);
+        setPosts(
+          Array.isArray(data) ? data.filter((post) => safeHttpUrl(post.url)) : []
+        );
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Something went wrong.');
       } finally {
@@ -57,10 +61,6 @@ export function PostsGrid() {
 
     loadPosts();
   }, []);
-
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [search, selectedTag]);
 
   const tags = useMemo(() => {
     const counts = new Map<string, number>();
@@ -152,7 +152,10 @@ export function PostsGrid() {
             <Input
               type="search"
               value={search}
-              onChange={(event) => setSearch(event.target.value)}
+              onChange={(event) => {
+                setSearch(event.target.value);
+                setCurrentPage(1);
+              }}
               placeholder="Search writing…"
               aria-label="Search writing"
               className="pl-8"
@@ -168,7 +171,10 @@ export function PostsGrid() {
           <div className="mt-5 flex flex-wrap gap-2" aria-label="Filter by tag">
             <button
               type="button"
-              onClick={() => setSelectedTag(null)}
+              onClick={() => {
+                setSelectedTag(null);
+                setCurrentPage(1);
+              }}
               aria-pressed={selectedTag === null}
               className={`border px-3 py-1.5 font-mono text-[0.6rem] tracking-[0.12em] uppercase transition-colors ${
                 selectedTag === null
@@ -182,7 +188,10 @@ export function PostsGrid() {
               <button
                 key={tag}
                 type="button"
-                onClick={() => setSelectedTag(tag)}
+                onClick={() => {
+                  setSelectedTag(tag);
+                  setCurrentPage(1);
+                }}
                 aria-pressed={selectedTag === tag}
                 className={`border px-3 py-1.5 font-mono text-[0.6rem] tracking-[0.12em] uppercase transition-colors ${
                   selectedTag === tag
@@ -208,6 +217,7 @@ export function PostsGrid() {
               onClick={() => {
                 setSearch('');
                 setSelectedTag(null);
+                setCurrentPage(1);
               }}
               className="font-mono text-[0.58rem] tracking-[0.12em] text-muted-foreground uppercase underline underline-offset-4 transition-colors hover:text-foreground"
             >
@@ -230,12 +240,22 @@ export function PostsGrid() {
               onClick={() => {
                 setSearch('');
                 setSelectedTag(null);
+                setCurrentPage(1);
               }}
               className="mt-4 font-mono text-[0.62rem] tracking-[0.14em] uppercase underline underline-offset-4"
             >
               Clear filters
             </button>
-          ) : null}
+          ) : (
+            <a
+              href={siteConfig.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-block font-mono text-[0.62rem] tracking-[0.14em] uppercase underline underline-offset-4 transition-opacity hover:opacity-60"
+            >
+              Explore the project archive ↗
+            </a>
+          )}
         </div>
       ) : (
         <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">

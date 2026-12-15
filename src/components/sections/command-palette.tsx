@@ -59,10 +59,14 @@ export function CommandPalette() {
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
+        setActive(0);
         setOpen((previous) => !previous);
       }
     };
-    const onOpen = () => setOpen(true);
+    const onOpen = () => {
+      setActive(0);
+      setOpen(true);
+    };
 
     window.addEventListener("keydown", onKeyDown);
     window.addEventListener(OPEN_COMMAND_PALETTE_EVENT, onOpen);
@@ -161,10 +165,6 @@ export function CommandPalette() {
     );
   }, [commands, query]);
 
-  React.useEffect(() => {
-    setActive(0);
-  }, [query, open]);
-
   const grouped = React.useMemo(() => {
     const map = new Map<string, CommandItem[]>();
     filtered.forEach((item) => {
@@ -213,7 +213,10 @@ export function CommandPalette() {
             <input
               autoFocus
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => {
+                setQuery(event.target.value);
+                setActive(0);
+              }}
               onKeyDown={onKeyDown}
               placeholder="Search pages, tools, actions…"
               aria-label="Search commands"

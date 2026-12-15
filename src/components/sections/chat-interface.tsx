@@ -30,32 +30,54 @@ function initials(name: string) {
 
 export function ChatInterface() {
   const { data } = useSession();
-  const user = data?.user?.name || null;
+  const userId = data?.user?.id ?? null;
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
-  const [historyLoading, setHistoryLoading] = useState(true);
+  const [loadedFor, setLoadedFor] = useState<string | null>(null);
+  const [historyStatus, setHistoryStatus] = useState<'idle' | 'ready' | 'error'>('idle');
+  const [sendError, setSendError] = useState('');
 
   useEffect(() => {
-    if (!user) {
-      setHistoryLoading(false);
-      return;
-    }
+    if (!userId) return;
 
-    setHistoryLoading(true);
-    fetch(`/api/chat?user=${encodeURIComponent(user)}`)
-      .then((response) => (response.ok ? response.json() : { messages: [] }))
-      .then((data) => setMessages(Array.isArray(data.messages) ? data.messages : []))
-      .catch(() => setMessages([]))
-      .finally(() => setHistoryLoading(false));
-  }, [user]);
+    let cancelled = false;
+
+    fetch('/api/chat')
+      .then(async (response) => {
+        if (!response.ok) throw new Error('Unable to load conversation');
+        return response.json();
+      })
+      .then((data) => {
+        if (cancelled) return;
+        setMessages(Array.isArray(data.messages) ? data.messages : []);
+        setLoadedFor(userId);
+        setHistoryStatus('ready');
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setMessages([]);
+        setLoadedFor(userId);
+        setHistoryStatus('error');
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [userId]);
+
+  const historyLoading =
+    historyStatus === 'idle' || (userId !== null && loadedFor !== userId);
+  const historyError = historyStatus === 'error' && loadedFor === userId;
 
   const handleSend = async () => {
     const content = input.trim();
-    if (!content || !user || loading) return;
+    if (!content || !userId || loading) return;
 
     setLoading(true);
-    const newMessage: Message = {
+    setSendError('');
+
+    const optimisticMessage: Message = {
       sender: 'user',
       name: 'You',
       avatar: '',
@@ -70,13 +92,18 @@ export function ChatInterface() {
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ user, message: newMessage }),
+        body: JSON.stringify({ content }),
       });
 
       if (response.ok) {
-        setMessages((previous) => [...previous, newMessage]);
+        const data = (await response.json()) as { message?: Message };
+        setMessages((previous) => [...previous, data.message ?? optimisticMessage]);
         setInput('');
+      } else {
+        setSendError('Message could not be sent. Please sign in again and retry.');
       }
+    } catch {
+      setSendError('Message could not be sent. Please check your connection.');
     } finally {
       setLoading(false);
     }
@@ -91,13 +118,17 @@ export function ChatInterface() {
         </div>
 
         <div className="p-5">
-          {!user ? <BetterAuthSignIn /> : null}
+          {!userId ? <BetterAuthSignIn /> : null}
 
-          {user ? (
+          {userId ? (
             <div className="space-y-4">
               {historyLoading ? (
                 <p className="font-mono text-[0.62rem] tracking-[0.12em] text-muted-foreground uppercase">
                   Loading conversation…
+                </p>
+              ) : historyError ? (
+                <p className="py-6 text-center text-sm text-muted-foreground">
+                  Unable to load this conversation. Please sign in again.
                 </p>
               ) : messages.length === 0 ? (
                 <p className="py-6 text-center text-sm text-muted-foreground">
@@ -168,6 +199,12 @@ export function ChatInterface() {
                   {loading ? 'Sending…' : 'Send'}
                 </Button>
               </div>
+
+              {sendError ? (
+                <p role="status" aria-live="polite" className="text-sm text-muted-foreground">
+                  {sendError}
+                </p>
+              ) : null}
             </div>
           ) : null}
         </div>

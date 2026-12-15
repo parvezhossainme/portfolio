@@ -22,11 +22,6 @@ export function Navbar() {
   const [activeId, setActiveId] = React.useState('');
 
   React.useEffect(() => {
-    setIsOpen(false);
-    setActiveId('');
-  }, [pathname]);
-
-  React.useEffect(() => {
     if (pathname !== '/') return;
 
     const sections = SECTION_IDS.map((id) => document.getElementById(id)).filter(

@@ -25,7 +25,7 @@ export function ExperienceSection() {
                 <p className="font-mono text-[0.65rem] leading-relaxed tracking-[0.14em] text-muted-foreground uppercase">
                   {item.period}
                 </p>
-                <p className="mt-2 font-mono text-[0.6rem] tracking-[0.12em] text-muted-foreground/80 uppercase">
+                <p className="mt-2 font-mono text-[0.6rem] tracking-[0.12em] text-muted-foreground uppercase">
                   {item.company}
                   {item.location ? ` · ${item.location}` : ''}
                 </p>

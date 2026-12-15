@@ -1,5 +1,10 @@
 import { siteConfig } from '@/config/site.config';
 
+/** Escape `<` so serialized config can never close the script element. */
+function serializeJsonLd(value: unknown) {
+  return JSON.stringify(value).replace(/</g, '\\u003c');
+}
+
 /** JSON-LD: Person + WebSite schema for rich search results. */
 export function StructuredData() {
   const url = `https://${siteConfig.domain}`;
@@ -53,11 +58,11 @@ export function StructuredData() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(person) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(website) }}
       />
     </>
   );

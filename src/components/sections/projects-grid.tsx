@@ -15,6 +15,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
+import { safeHttpUrl } from '@/lib/url';
 import {
   Pagination,
   PaginationContent,
@@ -57,7 +58,11 @@ export function ProjectsGrid() {
         if (!response.ok) throw new Error('The GitHub API is unavailable right now.');
 
         const data = (await response.json()) as GitHubRepo[];
-        setProjects(Array.isArray(data) ? data : []);
+        setProjects(
+          Array.isArray(data)
+            ? data.filter((project) => safeHttpUrl(project.html_url))
+            : []
+        );
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Something went wrong.');
       } finally {
@@ -67,10 +72,6 @@ export function ProjectsGrid() {
 
     fetchProjects();
   }, []);
-
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [search, selectedTopic]);
 
   const topics = useMemo(() => {
     const counts = new Map<string, number>();
@@ -167,7 +168,10 @@ export function ProjectsGrid() {
             <Input
               type="search"
               value={search}
-              onChange={(event) => setSearch(event.target.value)}
+              onChange={(event) => {
+                setSearch(event.target.value);
+                setCurrentPage(1);
+              }}
               placeholder="Search repositories…"
               aria-label="Search repositories"
               className="pl-8"
@@ -182,7 +186,10 @@ export function ProjectsGrid() {
         <div className="mt-5 flex flex-wrap gap-2" aria-label="Filter by topic">
           <button
             type="button"
-            onClick={() => setSelectedTopic(null)}
+            onClick={() => {
+              setSelectedTopic(null);
+              setCurrentPage(1);
+            }}
             aria-pressed={selectedTopic === null}
             className={`border px-3 py-1.5 font-mono text-[0.6rem] tracking-[0.12em] uppercase transition-colors ${
               selectedTopic === null
@@ -196,7 +203,10 @@ export function ProjectsGrid() {
             <button
               key={topic}
               type="button"
-              onClick={() => setSelectedTopic(topic)}
+              onClick={() => {
+                setSelectedTopic(topic);
+                setCurrentPage(1);
+              }}
               aria-pressed={selectedTopic === topic}
               className={`border px-3 py-1.5 font-mono text-[0.6rem] tracking-[0.12em] uppercase transition-colors ${
                 selectedTopic === topic
@@ -225,6 +235,7 @@ export function ProjectsGrid() {
               onClick={() => {
                 setSearch('');
                 setSelectedTopic(null);
+                setCurrentPage(1);
               }}
               className="font-mono text-[0.58rem] tracking-[0.12em] text-muted-foreground uppercase underline underline-offset-4 transition-colors hover:text-foreground"
             >
@@ -244,6 +255,7 @@ export function ProjectsGrid() {
             onClick={() => {
               setSearch('');
               setSelectedTopic(null);
+              setCurrentPage(1);
             }}
             className="mt-4 font-mono text-[0.62rem] tracking-[0.14em] uppercase underline underline-offset-4"
           >
