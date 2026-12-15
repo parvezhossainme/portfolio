@@ -9,35 +9,37 @@ import { cn } from '@/lib/utils';
 
 interface ThemeToggleProps {
   variant?: 'default' | 'ghost' | 'outline';
-  size?: 'default' | 'sm' | 'lg';
+  size?: 'default' | 'sm' | 'lg' | 'icon';
   className?: string;
   showLabel?: boolean;
 }
 
 export function ThemeToggle({
   variant = 'ghost',
-  size = 'sm',
+  size = 'icon',
   className,
   showLabel = false
 }: ThemeToggleProps) {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = React.useState(false);
 
   React.useEffect(() => {
     setMounted(true);
   }, []);
 
-  const toggleTheme = () => {
-    setTheme(theme === 'dark' ? 'light' : 'dark');
-  };
-
-  const base = cn('relative tracking-normal', showLabel ? '' : 'h-9 w-9 p-0', className);
+  const isDark = resolvedTheme === 'dark';
 
   if (!mounted) {
     return (
-      <Button variant={variant} size={size} className={base} disabled aria-label="Toggle theme">
-        <Sun className="h-4 w-4" />
-        {showLabel && <span className="ml-2">Theme</span>}
+      <Button
+        variant={variant}
+        size={size}
+        className={cn('text-muted-foreground', className)}
+        disabled
+        aria-label="Toggle theme"
+      >
+        <Sun className="size-4" />
+        {showLabel && <span>Theme</span>}
       </Button>
     );
   }
@@ -46,17 +48,12 @@ export function ThemeToggle({
     <Button
       variant={variant}
       size={size}
-      onClick={toggleTheme}
-      className={base}
-      aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+      onClick={() => setTheme(isDark ? 'light' : 'dark')}
+      className={cn('text-muted-foreground hover:text-foreground', className)}
+      aria-label={`Switch to ${isDark ? 'light' : 'dark'} theme`}
     >
-      <Sun className="h-4 w-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-      <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-      {showLabel && (
-        <span className="ml-2 capitalize">
-          {theme === 'dark' ? 'Light' : 'Dark'}
-        </span>
-      )}
+      {isDark ? <Moon className="size-4" /> : <Sun className="size-4" />}
+      {showLabel && <span>{isDark ? 'Dark' : 'Light'}</span>}
     </Button>
   );
 }

@@ -17,34 +17,31 @@ export default function Error({
   }, [error]);
 
   return (
-    <main className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 text-center">
-      <div className="cyber-grid cyber-grid-fade pointer-events-none absolute inset-0" />
-
-      <div className="relative">
-        <p className="font-mono text-xs tracking-[0.4em] text-destructive uppercase">
-          system_fault
+    <main className="container-editorial flex min-h-[70vh] flex-col justify-center py-24">
+      <p className="eyebrow">
+        <span className="text-foreground">Error</span>
+        <span className="mx-2 text-border">/</span>
+        Runtime
+      </p>
+      <h1 className="mt-6 text-5xl leading-none font-semibold tracking-[-0.05em] sm:text-6xl">
+        Something went wrong.
+      </h1>
+      <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground">
+        This view could not be rendered. You can retry the request or return home.
+      </p>
+      {error.digest ? (
+        <p className="mt-3 font-mono text-[0.62rem] tracking-[0.1em] text-muted-foreground uppercase">
+          Digest: {error.digest}
         </p>
-        <h1 className="cyber-glitch mt-4 font-display text-5xl font-black tracking-widest uppercase sm:text-6xl">
-          Runtime Error
-        </h1>
-        <p className="mx-auto mt-5 max-w-md font-mono text-sm text-muted-foreground">
-          <span className="text-destructive">&gt;</span> something corrupted while rendering
-          this view. You can retry the connection.
-        </p>
-        {error.digest && (
-          <p className="mt-3 font-mono text-[0.65rem] text-muted-foreground/70">
-            digest: {error.digest}
-          </p>
-        )}
+      ) : null}
 
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Button variant="glitch" onClick={reset}>
-            Retry
-          </Button>
-          <Button variant="outline" asChild>
-            <Link href="/">Return home</Link>
-          </Button>
-        </div>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <Button variant="glitch" onClick={reset}>
+          Retry
+        </Button>
+        <Button variant="outline" asChild>
+          <Link href="/">Return home</Link>
+        </Button>
       </div>
     </main>
   );

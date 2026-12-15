@@ -1,81 +1,132 @@
 "use client";
 
-import React, { useState } from 'react';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
+import * as React from 'react';
+
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
 
-function Toast({ message, open }: { message: string; open: boolean }) {
-  if (!open) return null;
-  return (
-    <div className="cyber-chamfer-sm cyber-edge cyber-glow-sm [--chamfer-edge:var(--neon)] fixed right-6 bottom-6 z-50 border-0 bg-card px-4 py-2 font-mono text-sm text-foreground">
-      <span className="text-primary">&gt;</span> {message}
-    </div>
-  );
-}
+const ENDPOINT = 'https://formspree.io/f/myzynpbr';
 
-export default function ContactForm() {
-  const [loading, setLoading] = useState(false);
-  const [toast, setToast] = useState({ open: false, message: '' });
+type Status = 'idle' | 'sending' | 'success' | 'error';
 
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setLoading(true);
-    const form = e.currentTarget;
-    const formData = new FormData(form);
+export function ContactForm() {
+  const [status, setStatus] = React.useState<Status>('idle');
+  const [message, setMessage] = React.useState('');
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    setStatus('sending');
+    setMessage('');
 
     try {
-      const res = await fetch(form.action || 'https://formspree.io/f/myzynpbr', {
-        method: form.method || 'POST',
-        body: formData,
-        headers: {
-          Accept: 'application/json',
-        },
+      const response = await fetch(form.action || ENDPOINT, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
       });
 
-      if (res.ok) {
-        setToast({ open: true, message: 'Message sent — thanks! I will reply within 1–3 days.' });
+      if (response.ok) {
         form.reset();
+        setStatus('success');
+        setMessage('Message sent. Thanks — I will reply within 1–3 days.');
       } else {
-        setToast({ open: true, message: 'Something went wrong. Please try again later.' });
+        setStatus('error');
+        setMessage('Something went wrong. Please email me directly instead.');
       }
     } catch {
-      setToast({ open: true, message: 'Network error. Please try again.' });
-    } finally {
-      setLoading(false);
-      window.setTimeout(() => setToast({ open: false, message: '' }), 5000);
+      setStatus('error');
+      setMessage('Network error. Please email me directly instead.');
     }
   }
 
-  // Simple controlled form submit via fetch + tiny toast
+  const sending = status === 'sending';
+
   return (
-    <>
-      <form action="https://formspree.io/f/myzynpbr" method="POST" className="space-y-4" onSubmit={handleSubmit}>
+    <form
+      action={ENDPOINT}
+      method="POST"
+      onSubmit={handleSubmit}
+      className="space-y-5"
+    >
+      <div className="grid gap-5 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
-          <Label htmlFor="name">Name</Label>
-          <Input id="name" name="name" type="text" placeholder="Your full name" required />
+          <Label htmlFor="contact-name">Name</Label>
+          <Input
+            id="contact-name"
+            name="name"
+            type="text"
+            autoComplete="name"
+            placeholder="Your full name"
+            required
+            disabled={sending}
+          />
         </div>
 
         <div className="flex flex-col gap-2">
-          <Label htmlFor="email">Email</Label>
-          <Input id="email" name="email" type="email" placeholder="you@example.com" required />
+          <Label htmlFor="contact-email">Email</Label>
+          <Input
+            id="contact-email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            placeholder="you@example.com"
+            required
+            disabled={sending}
+          />
         </div>
+      </div>
 
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="message">Message</Label>
-          <Textarea id="message" name="message" rows={6} placeholder="Tell me about your project or question" required />
-        </div>
+      <div className="flex flex-col gap-2">
+        <Label htmlFor="contact-message">Message</Label>
+        <Textarea
+          id="contact-message"
+          name="message"
+          rows={6}
+          placeholder="Tell me about the project, role, or idea."
+          required
+          disabled={sending}
+        />
+      </div>
 
-        {/* recommended Formspree fields */}
-        <input type="hidden" name="_subject" value="New contact from website" />
-        <div className="flex items-center gap-3">
-          <Button type="submit" disabled={loading}>{loading ? 'Sending...' : 'Send message'}</Button>
-          <p className="font-mono text-xs text-muted-foreground">We will reply within 2 business days.</p>
-        </div>
-      </form>
+      <input
+        type="hidden"
+        name="_subject"
+        value="New message from parvezhossainme.com"
+      />
+      <input
+        type="text"
+        name="_gotcha"
+        tabIndex={-1}
+        autoComplete="off"
+        className="hidden"
+        aria-hidden
+      />
 
-      <Toast open={toast.open} message={toast.message} />
-    </>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <Button type="submit" variant="glitch" disabled={sending}>
+          {sending ? 'Sending…' : 'Send message'}
+        </Button>
+        <p className="font-mono text-[0.6rem] tracking-[0.12em] text-muted-foreground uppercase">
+          Usually replies within 1–3 days
+        </p>
+      </div>
+
+      <p
+        role="status"
+        aria-live="polite"
+        className={
+          message
+            ? status === 'error'
+              ? 'min-h-5 border-l-2 border-foreground pl-3 text-sm text-foreground'
+              : 'min-h-5 border-l-2 border-border pl-3 text-sm text-muted-foreground'
+            : 'min-h-5 text-sm text-muted-foreground'
+        }
+      >
+        {message}
+      </p>
+    </form>
   );
 }

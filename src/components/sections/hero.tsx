@@ -1,122 +1,115 @@
-"use client";
-
-import { motion } from 'motion/react';
-import { siteConfig } from '@/config/site.config';
 import Link from 'next/link';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+
 import { Button } from '@/components/ui/button';
-import { TypingMotion } from './TypingMotion';
-import { ArrowRight, Zap, MapPin, Cpu, Radio } from 'lucide-react';
+import { availability } from '@/config/content.config';
+import { siteConfig } from '@/config/site.config';
 
-const roles = [
-  'Full Stack Developer',
-  'SaaS Builder',
-  'ML & AI Explorer',
-  'Open Source Contributor',
-];
+const focus = ['AI & Machine Learning', 'Data Science', 'Full-Stack Development'];
 
-const hudLines = [
-  { icon: MapPin, label: 'LOCATION', value: 'Bangladesh / Remote' },
-  { icon: Cpu, label: 'STACK', value: 'TypeScript · React · Next.js' },
-  { icon: Radio, label: 'STATUS', value: 'AVAILABLE FOR WORK' },
+const meta = [
+  { label: 'Based in', value: availability.location },
+  { label: 'Status', value: availability.status },
+  { label: 'Focus', value: focus.join(' · ') },
 ];
 
 export function HeroSection() {
   return (
-    <motion.section
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.7, ease: 'easeOut' }}
-      className="relative z-10 flex min-h-screen w-full items-center justify-center overflow-hidden"
-    >
-      {/* Background layers */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-neon-tertiary/5 select-none" />
-      <div className="cyber-grid cyber-grid-fade pointer-events-none absolute inset-0 select-none" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px animate-scan bg-primary/50 shadow-[0_0_20px_var(--neon)]" />
-      <div className="pointer-events-none absolute left-1/4 top-1/4 h-40 w-40 rounded-full bg-primary/10 blur-3xl select-none sm:h-64 sm:w-64" />
-      <div className="pointer-events-none absolute right-1/4 bottom-1/4 h-40 w-40 rounded-full bg-neon-secondary/10 blur-3xl select-none sm:h-64 sm:w-64" />
+    <section className="border-b border-border" aria-labelledby="hero-title">
+      <div className="container-editorial">
+        <div className="grid min-h-[calc(100svh-4rem)] items-center gap-12 py-16 md:py-20 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-8">
+            <p className="eyebrow reveal">
+              <span className="text-foreground">01</span>
+              <span className="mx-2 text-border">/</span>
+              Introduction
+            </p>
 
-      <div className="relative mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-4 py-24 sm:px-6 lg:grid-cols-5 lg:gap-8 lg:px-8">
-        {/* Main column (60%) */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: 'easeOut' }}
-          className="space-y-8 lg:col-span-3"
-        >
-          <p className="cyber-cursor font-mono text-xs tracking-[0.35em] text-primary uppercase">
-            System online
-          </p>
+            <h1
+              id="hero-title"
+              className="reveal reveal-delay-1 mt-8 text-[clamp(3.3rem,9.2vw,8.6rem)] leading-[0.86] font-semibold tracking-[-0.06em] uppercase"
+            >
+              MD Parvez
+              <span className="mt-1 block text-muted-foreground">Hossain</span>
+            </h1>
 
-          <h1 className="font-display text-5xl leading-[0.95] font-black tracking-widest uppercase sm:text-6xl md:text-7xl lg:text-8xl">
-            <span className="cyber-glitch block text-foreground">Parvez</span>
-            <span className="cyber-text-glow block text-primary">Hossain</span>
-          </h1>
+            <div className="reveal reveal-delay-2 mt-9 max-w-2xl">
+              <p className="font-mono text-[0.72rem] leading-relaxed tracking-[0.16em] text-foreground uppercase sm:text-[0.78rem]">
+                Computer Science & Engineering Graduate
+                <span className="mx-2 text-border">/</span>
+                Data Science
+              </p>
+              <p className="mt-2 font-mono text-[0.68rem] leading-relaxed tracking-[0.14em] text-muted-foreground uppercase sm:text-[0.72rem]">
+                Artificial Intelligence · Machine Learning · Full-Stack Development
+              </p>
 
-          <div className="flex min-h-8 items-center gap-2 font-mono text-base text-muted-foreground sm:text-lg">
-            <span className="text-primary">&gt;</span>
-            <TypingMotion roles={roles} className="text-foreground" />
-          </div>
-
-          <p className="max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-            {siteConfig.description}
-          </p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="flex flex-col items-stretch gap-3 pt-2 sm:flex-row sm:items-center sm:gap-4"
-          >
-            <Button asChild size="lg" variant="glitch" className="w-full sm:w-auto">
-              <Link href="/projects">
-                <Zap className="h-4 w-4" />
-                View Projects
-                <ArrowRight className="h-4 w-4 transition-transform group-hover/button:translate-x-1" />
-              </Link>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
-              <Link href={siteConfig.links.email}>
-                Get in Touch
-                <ArrowRight className="h-4 w-4 transition-transform group-hover/button:translate-x-1" />
-              </Link>
-            </Button>
-          </motion.div>
-        </motion.div>
-
-        {/* HUD panel (40%) */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.35, ease: 'easeOut' }}
-          className="lg:col-span-2"
-        >
-          <div className="cyber-chamfer cyber-edge cyber-glow-sm [--chamfer-edge:color-mix(in_oklab,var(--neon)_30%,transparent)] bg-muted/20 p-6 backdrop-blur-sm">
-            <div className="mb-5 flex items-center justify-between border-b border-border/60 pb-3">
-              <span className="font-mono text-[0.65rem] tracking-[0.3em] text-primary uppercase">
-                operator_hud
-              </span>
-              <span className="flex items-center gap-1.5 font-mono text-[0.65rem] text-muted-foreground">
-                <span className="size-1.5 animate-pulse rounded-full bg-primary" />
-                live
-              </span>
+              <p className="mt-7 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+                Computer Science and Engineering graduate specialising in Data
+                Science, with an interest in building intelligent software and
+                practical web applications. I work across full-stack development,
+                artificial intelligence, machine learning, and computer vision.
+              </p>
             </div>
 
-            <dl className="space-y-4">
-              {hudLines.map(({ icon: Icon, label, value }) => (
-                <div key={label} className="flex items-start gap-3">
-                  <Icon className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                  <div className="min-w-0">
-                    <dt className="font-mono text-[0.6rem] tracking-[0.3em] text-muted-foreground uppercase">
-                      {label}
-                    </dt>
-                    <dd className="truncate font-mono text-sm text-foreground">{value}</dd>
-                  </div>
+            <div className="reveal reveal-delay-3 mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Button asChild size="lg" variant="glitch">
+                <Link href="/#projects">
+                  View Projects
+                  <ArrowRight className="size-4" />
+                </Link>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <Link href="/#contact">
+                  Get in Touch
+                  <ArrowRight className="size-4" />
+                </Link>
+              </Button>
+            </div>
+
+            <div className="reveal reveal-delay-3 mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              {[
+                { label: 'GitHub', href: siteConfig.links.github, external: true },
+                { label: 'LinkedIn', href: siteConfig.links.linkedin, external: true },
+                { label: 'Resume', href: '/resume', external: false },
+              ].map((link) => (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  {...(link.external
+                    ? { target: '_blank', rel: 'noopener noreferrer' }
+                    : {})}
+                  className="group inline-flex items-center gap-1.5 border-b border-border pb-1 font-mono text-[0.65rem] tracking-[0.16em] text-muted-foreground uppercase transition-colors hover:border-foreground hover:text-foreground"
+                >
+                  {link.label}
+                  <ArrowUpRight className="size-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <aside className="lg:col-span-4 lg:col-start-9">
+            <dl className="border-t border-border">
+              {meta.map((item) => (
+                <div
+                  key={item.label}
+                  className="grid grid-cols-[6.5rem_1fr] gap-4 border-b border-border py-4"
+                >
+                  <dt className="font-mono text-[0.6rem] tracking-[0.18em] text-muted-foreground uppercase">
+                    {item.label}
+                  </dt>
+                  <dd className="text-sm leading-relaxed text-foreground">
+                    {item.value}
+                  </dd>
                 </div>
               ))}
             </dl>
-          </div>
-        </motion.div>
+
+            <p className="mt-5 font-mono text-[0.6rem] leading-relaxed tracking-[0.14em] text-muted-foreground uppercase">
+              {availability.responseTime}
+            </p>
+          </aside>
+        </div>
       </div>
-    </motion.section>
+    </section>
   );
 }

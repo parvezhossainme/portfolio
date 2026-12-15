@@ -1,29 +1,20 @@
-"use client";
+'use client';
 
-import { useEffect, useState } from 'react';
-import { motion } from 'motion/react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { useEffect, useMemo, useState } from 'react';
+import { AlertCircle, ArrowUpRight, BookOpen, Clock, RefreshCw, Rss } from 'lucide-react';
+
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { 
-  ExternalLink, 
-  Calendar, 
-  Clock,
-  // Loader2,
-  AlertCircle,
-  BookOpen,
-  Rss
-} from 'lucide-react';
-import { Skeleton } from "@/components/ui/skeleton";
-import Link from 'next/link';
-import Image from 'next/image';
+import { Card } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Skeleton } from '@/components/ui/skeleton';
 import {
   Pagination,
   PaginationContent,
-  PaginationLink,
   PaginationItem,
-  PaginationPrevious,
+  PaginationLink,
   PaginationNext,
+  PaginationPrevious,
 } from '@/components/ui/pagination';
 
 interface Post {
@@ -39,324 +30,331 @@ interface Post {
   source: 'hashnode' | 'medium';
 }
 
+const PAGE_SIZE = 9;
+
 export function PostsGrid() {
-  const [showDesktopTags, setShowDesktopTags] = useState(false);
-  const [showTags, setShowTags] = useState(false);
   const [posts, setPosts] = useState<Post[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [search, setSearch] = useState('');
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
-  const [allTags, setAllTags] = useState<string[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
-  const pageSize = 12;
 
   useEffect(() => {
-    async function fetchPosts() {
+    async function loadPosts() {
       try {
         const response = await fetch('/api/posts');
-        if (!response.ok) {
-          throw new Error('Failed to fetch posts');
-        }
-        const data = await response.json();
-        setPosts(data);
-        // Collect all tags from all posts, remove duplicates
-        const tagsSet = new Set<string>();
-        data.forEach((post: Post) => {
-          post.tags.forEach(tag => tagsSet.add(tag.name));
-        });
-        setAllTags(Array.from(tagsSet).sort());
+        if (!response.ok) throw new Error('The writing feed is unavailable right now.');
+
+        const data = (await response.json()) as Post[];
+        setPosts(Array.isArray(data) ? data : []);
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Something went wrong');
+        setError(err instanceof Error ? err.message : 'Something went wrong.');
       } finally {
         setLoading(false);
       }
     }
 
-    fetchPosts();
+    loadPosts();
   }, []);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [search, selectedTag]);
+
+  const tags = useMemo(() => {
+    const counts = new Map<string, number>();
+    posts.forEach((post) => {
+      post.tags.forEach((tag) => {
+        counts.set(tag.name, (counts.get(tag.name) ?? 0) + 1);
+      });
+    });
+
+    return Array.from(counts.entries())
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 16)
+      .map(([tag]) => tag);
+  }, [posts]);
+
+  const filtered = useMemo(() => {
+    const query = search.trim().toLowerCase();
+
+    return posts.filter((post) => {
+      const matchesTag =
+        !selectedTag || post.tags.some((tag) => tag.name === selectedTag);
+      if (!matchesTag) return false;
+      if (!query) return true;
+
+      return [post.title, post.brief, ...post.tags.map((tag) => tag.name)]
+        .join(' ')
+        .toLowerCase()
+        .includes(query);
+    });
+  }, [posts, search, selectedTag]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginated = filtered.slice(
+    (safePage - 1) * PAGE_SIZE,
+    safePage * PAGE_SIZE
+  );
 
   if (loading) {
     return (
-      <>
-        {/* Responsive filter bar skeleton */}
-        <div className="mb-8 mt-4">
-          <div className="flex sm:hidden justify-between items-center mb-2">
-            <Skeleton className="h-7 w-24 rounded-full" />
-            <Skeleton className="h-7 w-7 rounded-full" />
-          </div>
-          <div className="hidden sm:flex flex-wrap gap-2">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <Skeleton key={i} className="h-7 w-20 rounded-full" />
+      <div>
+        <div className="border-b border-border pb-6">
+          <Skeleton className="h-11 w-full max-w-sm" />
+          <div className="mt-4 flex flex-wrap gap-2">
+            {Array.from({ length: 6 }).map((_, index) => (
+              <Skeleton key={index} className="h-7 w-20" />
             ))}
           </div>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mt-4">
-          {Array.from({ length: 8 }).map((_, i) => (
-            <div key={i} className="h-full">
-              <div className="cyber-chamfer group flex h-full flex-col overflow-hidden bg-card">
-                <div className="relative h-48 w-full overflow-hidden">
-                  <Skeleton className="absolute inset-0 h-full w-full object-cover" />
-                  <div className="absolute top-3 right-3">
-                    <Skeleton className="h-6 w-20 rounded-full" />
-                  </div>
-                </div>
-                <div className="p-4 flex-1 flex flex-col justify-between">
-                  <div>
-                    <Skeleton className="h-5 w-3/4 mb-2 rounded" />
-                    <Skeleton className="h-4 w-full mb-4 rounded" />
-                  </div>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    <Skeleton className="h-4 w-16 rounded-full" />
-                    <Skeleton className="h-4 w-12 rounded-full" />
-                    <Skeleton className="h-4 w-10 rounded-full" />
-                  </div>
-                  <div className="flex items-center justify-between text-xs">
-                    <Skeleton className="h-4 w-20 rounded" />
-                    <Skeleton className="h-4 w-14 rounded" />
-                  </div>
-                  <Skeleton className="h-9 w-full mt-4 rounded-lg" />
-                </div>
-              </div>
-            </div>
+        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {Array.from({ length: 6 }).map((_, index) => (
+            <Skeleton key={index} className="min-h-56" />
           ))}
         </div>
-      </>
+      </div>
     );
   }
 
   if (error) {
     return (
-      <div className="flex items-center justify-center min-h-[400px]">
-        <div className="text-center space-y-4">
-          <AlertCircle className="h-12 w-12 text-destructive mx-auto" />
-          <h3 className="font-display text-lg font-bold uppercase tracking-wide">Unable to load articles</h3>
-          <p className="text-muted-foreground font-mono text-sm">{error}</p>
-          <Button 
-            onClick={() => window.location.reload()} 
-            variant="outline"
-            className="mt-4"
-          >
-            Try Again
-          </Button>
-        </div>
+      <div className="flex min-h-80 flex-col items-center justify-center border border-border px-6 py-16 text-center">
+        <AlertCircle className="size-6 text-muted-foreground" aria-hidden />
+        <h2 className="mt-4 text-lg font-semibold">Unable to load writing</h2>
+        <p className="mt-2 max-w-md text-sm text-muted-foreground">{error}</p>
+        <Button
+          type="button"
+          variant="outline"
+          className="mt-6"
+          onClick={() => window.location.reload()}
+        >
+          <RefreshCw className="size-3.5" />
+          Try again
+        </Button>
       </div>
     );
   }
 
   return (
-    <>
-      {/* Responsive Filter bar */}
-      <div className="mb-8 mt-4">
-        {/* Mobile: collapse toggle */}
-        <div className="flex sm:hidden justify-between items-center mb-2">
-          <button
-            className="cyber-chamfer-sm px-4 py-2 border border-border font-mono text-xs font-medium uppercase tracking-wider transition-colors bg-primary text-primary-foreground border-border"
-            onClick={() => setShowTags((v) => !v)}
-            aria-label="Toggle tags filter"
-          >
-            {showTags ? 'Hide Tags' : 'Show Tags'}
-          </button>
-          <button
-            className={`cyber-chamfer-sm px-4 py-2 border border-border font-mono text-xs font-medium uppercase tracking-wider transition-colors ${selectedTag === null ? 'bg-background text-foreground' : 'bg-primary text-primary-foreground'} border-border`}
-            onClick={() => setSelectedTag(null)}
-          >
-            All
-          </button>
+    <div>
+      <div className="border-b border-border pb-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="relative w-full max-w-sm">
+            <span
+              aria-hidden
+              className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 font-mono text-sm text-muted-foreground"
+            >
+              &gt;
+            </span>
+            <Input
+              type="search"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Search writing…"
+              aria-label="Search writing"
+              className="pl-8"
+            />
+          </div>
+
+          <p className="font-mono text-[0.62rem] tracking-[0.14em] text-muted-foreground uppercase">
+            {filtered.length} {filtered.length === 1 ? 'article' : 'articles'}
+          </p>
         </div>
-        {/* Mobile: collapsible tags */}
-        {showTags && (
-          <div className="flex flex-wrap gap-2 mb-2 sm:hidden">
-            {allTags.map((tag) => (
+
+        {tags.length > 0 ? (
+          <div className="mt-5 flex flex-wrap gap-2" aria-label="Filter by tag">
+            <button
+              type="button"
+              onClick={() => setSelectedTag(null)}
+              aria-pressed={selectedTag === null}
+              className={`border px-3 py-1.5 font-mono text-[0.6rem] tracking-[0.12em] uppercase transition-colors ${
+                selectedTag === null
+                  ? 'border-foreground bg-foreground text-background'
+                  : 'border-border text-muted-foreground hover:border-foreground hover:text-foreground'
+              }`}
+            >
+              All
+            </button>
+            {tags.map((tag) => (
               <button
                 key={tag}
-                className={`cyber-chamfer-sm px-4 py-2 border border-border font-mono text-xs font-medium uppercase tracking-wider transition-colors ${selectedTag === tag ? 'bg-primary text-primary-foreground' : 'bg-background text-foreground hover:bg-muted'} border-border`}
+                type="button"
                 onClick={() => setSelectedTag(tag)}
+                aria-pressed={selectedTag === tag}
+                className={`border px-3 py-1.5 font-mono text-[0.6rem] tracking-[0.12em] uppercase transition-colors ${
+                  selectedTag === tag
+                    ? 'border-foreground bg-foreground text-background'
+                    : 'border-border text-muted-foreground hover:border-foreground hover:text-foreground'
+                }`}
               >
                 {tag}
               </button>
             ))}
           </div>
-        )}
-        {/* Desktop: collapse/expand toggle */}
-        <div className="hidden sm:flex flex-wrap gap-2 items-center">
-          <button
-            className="cyber-chamfer-sm px-4 py-2 border border-border font-mono text-xs font-medium uppercase tracking-wider transition-colors bg-primary text-primary-foreground border-border"
-            onClick={() => setShowDesktopTags((v) => !v)}
-            aria-label="Toggle tags filter desktop"
-          >
-            {showDesktopTags ? 'Hide Tags' : 'Show Tags'}
-          </button>
-          <button
-            className={`cyber-chamfer-sm px-4 py-2 border border-border font-mono text-xs font-medium uppercase tracking-wider transition-colors ${selectedTag === null ? 'bg-background text-foreground' : 'bg-primary text-primary-foreground'} border-border`}
-            onClick={() => setSelectedTag(null)}
-          >
-            All
-          </button>
-          {showDesktopTags && allTags.map((tag) => (
+        ) : null}
+
+        {(search || selectedTag) && (
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <span className="font-mono text-[0.58rem] tracking-[0.14em] text-muted-foreground uppercase">
+              Active:
+            </span>
+            {search ? <Badge variant="secondary">Search: {search}</Badge> : null}
+            {selectedTag ? <Badge variant="secondary">Tag: {selectedTag}</Badge> : null}
             <button
-              key={tag}
-              className={`cyber-chamfer-sm px-4 py-2 border border-border font-mono text-xs font-medium uppercase tracking-wider transition-colors ${selectedTag === tag ? 'bg-primary text-primary-foreground' : 'bg-background text-foreground hover:bg-muted'} border-border`}
-              onClick={() => setSelectedTag(tag)}
+              type="button"
+              onClick={() => {
+                setSearch('');
+                setSelectedTag(null);
+              }}
+              className="font-mono text-[0.58rem] tracking-[0.12em] text-muted-foreground uppercase underline underline-offset-4 transition-colors hover:text-foreground"
             >
-              {tag}
+              Clear
             </button>
+          </div>
+        )}
+      </div>
+
+      {filtered.length === 0 ? (
+        <div className="mt-8 border border-border px-6 py-16 text-center">
+          <p className="text-sm text-muted-foreground">
+            {posts.length === 0
+              ? 'No articles are available right now.'
+              : 'No articles match this filter.'}
+          </p>
+          {posts.length > 0 ? (
+            <button
+              type="button"
+              onClick={() => {
+                setSearch('');
+                setSelectedTag(null);
+              }}
+              className="mt-4 font-mono text-[0.62rem] tracking-[0.14em] uppercase underline underline-offset-4"
+            >
+              Clear filters
+            </button>
+          ) : null}
+        </div>
+      ) : (
+        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {paginated.map((post) => (
+            <Card key={post.id} className="h-full p-6">
+              <div className="flex items-center justify-between gap-3">
+                <Badge variant="outline" className="gap-1.5">
+                  {post.source === 'hashnode' ? (
+                    <>
+                      <BookOpen className="size-3" aria-hidden />
+                      Hashnode
+                    </>
+                  ) : (
+                    <>
+                      <Rss className="size-3" aria-hidden />
+                      Medium
+                    </>
+                  )}
+                </Badge>
+                <span className="font-mono text-[0.58rem] tracking-[0.1em] text-muted-foreground uppercase">
+                  {formatDate(post.publishedAt)}
+                </span>
+              </div>
+
+              <h2 className="mt-5 text-lg leading-snug font-semibold tracking-tight">
+                <a
+                  href={post.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="decoration-border underline-offset-4 transition-colors hover:underline"
+                >
+                  {post.title}
+                </a>
+              </h2>
+
+              <p className="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+                {post.brief}
+              </p>
+
+              {post.tags.length > 0 ? (
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {post.tags.slice(0, 3).map((tag) => (
+                    <Badge key={tag.name} variant="outline" className="text-[0.55rem]">
+                      {tag.name}
+                    </Badge>
+                  ))}
+                </div>
+              ) : null}
+
+              <div className="mt-5 flex items-center justify-between gap-3 border-t border-border pt-4">
+                <span className="flex items-center gap-1.5 font-mono text-[0.58rem] tracking-[0.1em] text-muted-foreground uppercase">
+                  <Clock className="size-3" aria-hidden />
+                  {post.readTimeInMinutes ?? 1} min read
+                </span>
+                <a
+                  href={post.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-mono text-[0.6rem] tracking-[0.12em] uppercase underline underline-offset-4 transition-opacity hover:opacity-60"
+                >
+                  Read
+                  <ArrowUpRight className="size-3" aria-hidden />
+                </a>
+              </div>
+            </Card>
           ))}
         </div>
-      </div>
-      {/* Posts Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {posts.slice((currentPage - 1) * pageSize, currentPage * pageSize)
-          .map((post, index) => (
-            <motion.div
-              key={post.id}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="h-full flex flex-col"
-            >
-              <Card variant="terminal" className="group h-full min-h-[420px] flex-1 overflow-hidden hover:-translate-y-1 hover:[--chamfer-edge:var(--neon)] hover:cyber-glow-sm">
-                <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-neon-secondary/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                {/* Cover Image */}
-                {post.coverImage && (
-                  <div className="relative h-48 overflow-hidden">
-                    <Image
-                      src={post.coverImage}
-                      alt={post.title}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-background/70 to-transparent" />
-                    {/* Source Badge */}
-                    <div className="absolute top-3 right-3">
-                      <Badge 
-                        variant="secondary" 
-                        className="text-xs bg-background/90 backdrop-blur-sm"
-                      >
-                        {post.source === 'hashnode' ? (
-                          <><BookOpen className="h-3 w-3 mr-1" /> Hashnode</>
-                        ) : (
-                          <><Rss className="h-3 w-3 mr-1" /> Medium</>
-                        )}
-                      </Badge>
-                    </div>
-                  </div>
-                )}
-                <CardHeader className="relative space-y-3 flex-1">
-                  {!post.coverImage && (
-                    <div className="flex items-center justify-between">
-                      <Badge 
-                        variant="outline" 
-                        className="text-xs bg-primary/5 border-primary/20"
-                      >
-                        {post.source === 'hashnode' ? (
-                          <><BookOpen className="h-3 w-3 mr-1" /> Hashnode</>
-                        ) : (
-                          <><Rss className="h-3 w-3 mr-1" /> Medium</>
-                        )}
-                      </Badge>
-                    </div>
-                  )}
-                  <CardTitle className="text-lg group-hover:text-primary transition-colors line-clamp-2 leading-tight">
-                    {post.title}
-                  </CardTitle>
-                  <CardDescription className="line-clamp-3 leading-relaxed">
-                    {post.brief}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="relative space-y-4 flex-1 flex flex-col justify-between">
-                  {post.tags.length > 0 && (
-                    <div className="flex flex-wrap gap-2">
-                      {post.tags.slice(0, 3).map((tag) => (
-                        <Badge 
-                          key={tag.name} 
-                          variant="secondary" 
-                          className="text-xs bg-muted/50 hover:bg-muted/70 transition-colors"
-                        >
-                          {tag.name}
-                        </Badge>
-                      ))}
-                      {post.tags.length > 3 && (
-                        <Badge variant="outline" className="text-xs">
-                          +{post.tags.length - 3}
-                        </Badge>
-                      )}
-                    </div>
-                  )}
-                  <div className="flex items-center justify-between text-xs text-muted-foreground">
-                    <div className="flex items-center gap-1">
-                      <Calendar className="h-3 w-3" />
-                      <span>{formatDate(post.publishedAt)}</span>
-                    </div>
-                    {post.readTimeInMinutes && (
-                      <div className="flex items-center gap-1">
-                        <Clock className="h-3 w-3" />
-                        <span>{post.readTimeInMinutes} min read</span>
-                      </div>
-                    )}
-                  </div>
-                  <Button asChild className="w-full group mt-4">
-                    <Link 
-                      href={post.url} 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-2"
-                    >
-                      Read Article
-                      <ExternalLink className="h-3 w-3 transition-transform group-hover:translate-x-1" />
-                    </Link>
-                  </Button>
-                </CardContent>
-              </Card>
-            </motion.div>
-          ))}
-      </div>
-      {/* Pagination Controls */}
-      {Math.ceil(posts.length / pageSize) > 1 && (
-        <Pagination className="mt-8">
+      )}
+
+      {totalPages > 1 ? (
+        <Pagination className="mt-10">
           <PaginationContent>
             <PaginationItem>
               <PaginationPrevious
                 href="#"
-                onClick={e => {
-                  e.preventDefault();
-                  if (currentPage > 1) setCurrentPage(p => Math.max(1, p - 1));
+                onClick={(event) => {
+                  event.preventDefault();
+                  if (safePage > 1) setCurrentPage(safePage - 1);
                 }}
-                className={currentPage === 1 ? 'pointer-events-none opacity-50' : ''}
+                className={safePage === 1 ? 'pointer-events-none opacity-40' : ''}
               />
             </PaginationItem>
-            {Array.from({ length: Math.ceil(posts.length / pageSize) }).map((_, i) => (
-              <PaginationItem key={i}>
+            {Array.from({ length: totalPages }).map((_, index) => (
+              <PaginationItem key={index}>
                 <PaginationLink
                   href="#"
-                  isActive={currentPage === i + 1}
-                  onClick={e => { e.preventDefault(); setCurrentPage(i + 1); }}
+                  isActive={safePage === index + 1}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    setCurrentPage(index + 1);
+                  }}
                 >
-                  {i + 1}
+                  {index + 1}
                 </PaginationLink>
               </PaginationItem>
             ))}
             <PaginationItem>
               <PaginationNext
                 href="#"
-                onClick={e => {
-                  e.preventDefault();
-                  if (currentPage < Math.ceil(posts.length / pageSize)) setCurrentPage(p => Math.min(Math.ceil(posts.length / pageSize), p + 1));
+                onClick={(event) => {
+                  event.preventDefault();
+                  if (safePage < totalPages) setCurrentPage(safePage + 1);
                 }}
-                className={currentPage === Math.ceil(posts.length / pageSize) ? 'pointer-events-none opacity-50' : ''}
+                className={
+                  safePage === totalPages ? 'pointer-events-none opacity-40' : ''
+                }
               />
             </PaginationItem>
           </PaginationContent>
         </Pagination>
-      )}
-    </>
+      ) : null}
+    </div>
   );
 }
 
 function formatDate(dateString: string): string {
-  const date = new Date(dateString);
-  return date.toLocaleDateString('en-US', {
+  return new Date(dateString).toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'short',
-    day: 'numeric'
+    day: 'numeric',
   });
 }

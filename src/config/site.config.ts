@@ -1,12 +1,12 @@
-// Please note Some data Below are Just Placeholder for now due to active development
+// Single source of truth for identity, navigation, tools and SEO.
+
 import type { Metadata } from 'next';
 
 export type SocialLink = {
   label: string;
   url: string;
-  icon?: string; // name for icon library if needed later
+  icon?: string;
 };
-
 
 export type NavItem = {
   label: string;
@@ -26,14 +26,12 @@ export interface SiteConfig {
   siteName: string;
   domain: string;
   description: string;
-
   about: string;
   keywords: string[];
   ogImage?: string;
   twitterHandle: string;
   author: string;
-  author_img:string;
-
+  author_img: string;
   theme: {
     default: 'light' | 'dark';
     allowSystem: boolean;
@@ -49,69 +47,73 @@ export interface SiteConfig {
   navigation: NavItem[];
   tools: ToolItem[];
   seo: {
-  title: string;
-  description: string;
-  keywords: string[];
-  canonical?: string;
-  image?: string; // default og image
-  imageAlt?: string;
-  locale?: string;
-  type?: string;
-  twitterCard?: string;
-  robots?: string;
-  themeColor?: string;
+    title: string;
+    description: string;
+    keywords: string[];
+    canonical?: string;
+    image?: string;
+    imageAlt?: string;
+    locale?: string;
+    type?: string;
+    twitterCard?: string;
+    robots?: string;
+    themeColor?: string;
   };
-
 }
 
 export const siteConfig: SiteConfig = {
-  siteName: 'Parvez Hossain',
-  domain: 'parvezdev.com',
-  author: 'Parvez Hossain',
-  description: 'Full Stack developer creating useful & delightful web experiences. Exploring ML & AI.',
+  siteName: 'MD Parvez Hossain',
+  domain: 'parvezhossainme.com',
+  author: 'MD Parvez Hossain',
+  description:
+    'Computer Science & Engineering graduate specialising in Data Science, with an interest in AI, machine learning, computer vision, and full-stack development.',
   about:
-    'I am a Full Stack developer who loves creating new things. I spend my spare time building free apps & tools, and I am currently diving into Machine Learning & AI to expand my problem‑solving toolkit. Always open to collaboration & new challenges.',
-    author_img: 'https://avatars.githubusercontent.com/parvezhossainme?v=4',
-    keywords: [
+    'I am a Computer Science and Engineering graduate with a major in Data Science. I build intelligent software and practical web applications, working across AI/ML, computer vision, and full-stack development.',
+  author_img: 'https://avatars.githubusercontent.com/parvezhossainme?v=4',
+  keywords: [
+    'MD Parvez Hossain',
     'Parvez Hossain',
+    'Computer Science',
+    'Data Science',
+    'Artificial Intelligence',
+    'Machine Learning',
+    'Computer Vision',
     'Full Stack Developer',
-    'Portfolio',
     'Next.js',
     'TypeScript',
-    'TailwindCSS',
-    'shadcn/ui',
-    'Framer Motion',
-    'Machine Learning',
-    'AI'
+    'Python',
+    'Bangladesh',
   ],
   ogImage: undefined,
   twitterHandle: '@parvezhossain',
 
   theme: {
-    default: 'dark',
+    default: 'light',
     allowSystem: true,
   },
+
   links: {
-    website: 'https://parvezdev.com',
+    website: 'https://parvezhossainme.com',
     github: 'https://github.com/parvezhossainme',
     linkedin: 'https://www.linkedin.com/in/parvezhossain/',
     tips: 'https://pay.parvezdev.com',
     email: 'mailto:parvezhossainme@gmail.com',
   },
+
   social: [
     { label: 'GitHub', url: 'https://github.com/parvezhossainme', icon: 'github' },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/parvezhossain/', icon: 'linkedin' },
-    { label: 'Website', url: 'https://parvezdev.com', icon: 'globe' },
-    { label: 'Tip', url: 'https://pay.parvezdev.com', icon: 'coffee' },
+    { label: 'Website', url: 'https://parvezhossainme.com', icon: 'globe' },
+    { label: 'Email', url: 'mailto:parvezhossainme@gmail.com', icon: 'mail' },
   ],
+
   navigation: [
-    { label: 'Home', href: '/' },
-    { label: 'About', href: '/about' },
-    { label: 'Projects', href: '/projects' },
-    { label: 'Posts', href: '/posts' },
+    { label: 'About', href: '/#about' },
+    { label: 'Expertise', href: '/#expertise' },
+    { label: 'Projects', href: '/#projects' },
+    { label: 'Education', href: '/#education' },
+    { label: 'Contact', href: '/#contact' },
     { label: 'Resume', href: '/resume' },
-    { label: 'Chat', href: '/chat' },
-    { label: 'Contact', href: '/contact' }
   ],
 
   tools: [
@@ -151,31 +153,30 @@ export const siteConfig: SiteConfig = {
     },
   ],
 
-  
   seo: {
-    title: 'Parvez Hossain',
-    description: 'Full Stack developer creating useful & delightful web experiences. Exploring ML & AI.',
+    title: 'MD Parvez Hossain — Computer Science, Data Science & Full-Stack Development',
+    description:
+      'Portfolio of MD Parvez Hossain, a Computer Science and Engineering graduate specialising in Data Science, AI/ML, computer vision, and full-stack development.',
     keywords: [
-      'Parvez Hossain',
+      'MD Parvez Hossain',
+      'Computer Science',
+      'Data Science',
+      'Machine Learning',
+      'Computer Vision',
       'Full Stack Developer',
-      'Portfolio',
       'Next.js',
       'TypeScript',
-      'TailwindCSS',
-      'shadcn/ui',
-      'Framer Motion',
-      'Machine Learning',
-      'AI'
+      'Python',
+      'Bangladesh',
     ],
-    canonical: 'https://parvezdev.com',
-    imageAlt: "Parvez Hossain - Full Stack Developer",
-    locale: 'en-US',
+    canonical: 'https://parvezhossainme.com',
+    imageAlt: 'MD Parvez Hossain — Computer Science, Data Science and Full-Stack Development',
+    locale: 'en_US',
     type: 'website',
     twitterCard: 'summary_large_image',
     robots: 'index,follow',
-    themeColor: '#0a0a0f',
+    themeColor: '#ffffff',
   },
-
 };
 
 export function buildMetadata(overrides: Partial<Metadata> = {}): Metadata {
@@ -186,6 +187,7 @@ export function buildMetadata(overrides: Partial<Metadata> = {}): Metadata {
     description: seo.description,
     keywords: seo.keywords,
     authors: [{ name: siteConfig.author, url: siteConfig.links.website }],
+    creator: siteConfig.author,
     metadataBase: new URL(`https://${domain}`),
     alternates: {
       canonical: seo.canonical ?? `https://${domain}`,

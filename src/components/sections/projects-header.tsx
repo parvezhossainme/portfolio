@@ -1,6 +1,6 @@
 "use client";
 
-import { Code2, Github, Sparkles } from 'lucide-react';
+import { Code2, Github, RefreshCw } from 'lucide-react';
 
 import { PageHeader } from './page-header';
 
@@ -9,12 +9,12 @@ export function ProjectsHeader() {
     <PageHeader
       badge="Projects"
       icon={Code2}
-      title="My"
-      accent="Projects"
-      subtitle="A collection of projects that showcase my skills in full-stack development, machine learning, and open source contributions. Each project represents a journey of learning and innovation."
+      title="Project"
+      accent="Archive"
+      subtitle="A live archive of my public GitHub repositories, spanning computer vision, machine learning, data science, and full-stack web applications."
       meta={[
-        { icon: Github, label: 'Fetched from GitHub API' },
-        { icon: Sparkles, label: 'Updated in real-time' },
+        { icon: Github, label: 'Fetched from the GitHub API' },
+        { icon: RefreshCw, label: 'Cached for one hour' },
       ]}
     />
   );

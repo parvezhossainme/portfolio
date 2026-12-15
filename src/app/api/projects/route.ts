@@ -18,44 +18,54 @@ interface GitHubRepo {
   private: boolean;
 }
 
+const REPOS_ENDPOINT = (username: string) =>
+  `https://api.github.com/users/${username}/repos?sort=updated&per_page=100&type=owner`;
+
+const BASE_HEADERS = {
+  Accept: 'application/vnd.github+json',
+  'User-Agent': 'Portfolio-App',
+};
+
+async function fetchRepos(username: string, token?: string) {
+  const headers: Record<string, string> = { ...BASE_HEADERS };
+
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+
+  return fetch(REPOS_ENDPOINT(username), {
+    headers,
+    next: { revalidate: 3600 },
+  });
+}
+
 export async function GET() {
   try {
     const githubToken = process.env.GITHUB_TOKEN;
     const githubUsername = process.env.GITHUB_USERNAME || 'parvezhossainme';
-    
-    if (!githubToken) {
-      return NextResponse.json(
-        { error: 'GitHub token not configured' },
-        { status: 500 }
-      );
-    }
 
-    const response = await fetch(
-      `https://api.github.com/users/${githubUsername}/repos?sort=updated&per_page=20&type=owner`,
-      {
-        headers: {
-          'Authorization': `token ${githubToken}`,
-          'Accept': 'application/vnd.github.v3+json',
-          'User-Agent': 'Portfolio-App',
-        },
-        next: {
-          revalidate: 3600, // Cache for 1 hour
-        },
-      }
-    );
+    let response = await fetchRepos(githubUsername, githubToken);
+
+    // An expired or under-scoped token should not take the archive down.
+    // GitHub's public endpoint is rate-limited but sufficient for this page,
+    // and the response is cached for an hour.
+    if (githubToken && (response.status === 401 || response.status === 403)) {
+      response = await fetchRepos(githubUsername);
+    }
 
     if (!response.ok) {
       throw new Error(`GitHub API responded with status ${response.status}`);
     }
 
-    const repos: GitHubRepo[] = await response.json();
-    // Only filter out private repos, keep forks
+    const repos = (await response.json()) as GitHubRepo[];
+
     const publicRepos = repos
       .filter((repo) => !repo.private)
       .sort((a, b) => {
-        // Sort by combination of stars and recent updates
-        const aScore = a.stargazers_count + (new Date(a.updated_at).getTime() / 1000000);
-        const bScore = b.stargazers_count + (new Date(b.updated_at).getTime() / 1000000);
+        const aScore =
+          a.stargazers_count + new Date(a.updated_at).getTime() / 1_000_000;
+        const bScore =
+          b.stargazers_count + new Date(b.updated_at).getTime() / 1_000_000;
         return bScore - aScore;
       });
 
@@ -66,7 +76,7 @@ export async function GET() {
     });
   } catch (error) {
     console.error('Error fetching GitHub repositories:', error);
-    
+
     return NextResponse.json(
       { error: 'Failed to fetch projects' },
       { status: 500 }

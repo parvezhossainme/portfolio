@@ -272,7 +272,7 @@ function editorReducer(state: EditorState, action: EditorAction): EditorState {
 function ModePill({ active, children }: { active: boolean; children: string }) {
     return (
         <span
-            className={`cyber-chamfer-sm px-3 py-1 text-xs font-semibold uppercase tracking-[0.28em] transition ${active ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}
+            className={`px-3 py-1 text-xs font-semibold uppercase tracking-[0.28em] transition ${active ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}
         >
             {children}
         </span>
@@ -454,17 +454,12 @@ export function AvroPadEditor() {
 
     return (
         <section className="relative isolate h-full overflow-hidden bg-transparent">
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,var(--neon),transparent_35%),radial-gradient(circle_at_bottom_right,var(--neon-secondary),transparent_35%)] opacity-[0.07]" />
-            <div className="cyber-grid cyber-grid-fade pointer-events-none absolute inset-0 opacity-40" />
-            <div className="pointer-events-none absolute top-12 -left-24 h-56 w-56 rounded-full bg-primary/10 blur-3xl" />
-            <div className="pointer-events-none absolute -right-20 bottom-10 h-64 w-64 rounded-full bg-neon-secondary/10 blur-3xl" />
-
             <div className="relative mx-auto flex h-full max-w-7xl flex-col gap-3 p-2 sm:p-3 lg:gap-4 lg:p-4">
-                <div className="cyber-chamfer-sm cyber-edge [--chamfer-edge:var(--border)] flex items-center justify-between gap-3 border-0 bg-card/80 px-4 py-2.5 shadow-sm sm:px-5">
+                <div className="flex items-center justify-between gap-3 border border-border bg-card px-4 py-2.5 sm:px-5">
                     <div className="space-y-1">
-                        <p className="text-xs uppercase tracking-[0.28em] text-muted-foreground">
+                        <h1 className="text-xs uppercase tracking-[0.28em] text-muted-foreground">
                             Avro Pad
-                        </p>
+                        </h1>
                         <p className="text-sm text-foreground/80">
                             Type Roman. Get Bangla. Keep the flow.
                         </p>
@@ -472,7 +467,7 @@ export function AvroPadEditor() {
                     <button
                         type="button"
                         onClick={toggleMode}
-                        className="cyber-chamfer-sm cyber-edge [--chamfer-edge:var(--border)] inline-flex items-center border-0 bg-background p-1 text-xs font-semibold uppercase tracking-[0.24em] text-foreground shadow-sm"
+                        className="inline-flex items-center border border-border bg-background p-1 text-xs font-semibold uppercase tracking-[0.24em] text-foreground"
                         aria-label="Toggle input mode"
                     >
                         <ModePill active={state.mode === "bn"}>BN</ModePill>
@@ -480,11 +475,11 @@ export function AvroPadEditor() {
                     </button>
                 </div>
 
-                <div className="cyber-chamfer cyber-edge [--chamfer-edge:var(--border)] relative flex min-h-0 flex-1 overflow-hidden border-0 bg-card/85 p-2 shadow-sm sm:p-3">
-                    <div className="cyber-chamfer-sm cyber-edge [--chamfer-edge:var(--border)] relative flex flex-1 flex-col overflow-hidden border-0 bg-background shadow-sm">
+                <div className="relative flex min-h-0 flex-1 overflow-hidden border border-border bg-card p-2 sm:p-3">
+                    <div className="relative flex flex-1 flex-col overflow-hidden border border-border bg-background">
                         {suggestionItems.length > 0 ?
                             <div
-                                className={`cyber-chamfer-sm cyber-edge [--chamfer-edge:var(--border)] absolute z-20 w-44 overflow-hidden border-0 bg-popover text-popover-foreground shadow-lg transition-opacity duration-100 ${popupPosition.visible ? "opacity-100" : "pointer-events-none opacity-0"}`}
+                                className={`absolute z-20 w-44 overflow-hidden border border-border bg-popover text-popover-foreground shadow-lg transition-opacity duration-100 ${popupPosition.visible ? "opacity-100" : "pointer-events-none opacity-0"}`}
                                 style={{
                                     left: `${popupPosition.left}px`,
                                     top: `${popupPosition.top}px`,

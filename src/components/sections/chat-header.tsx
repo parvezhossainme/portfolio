@@ -11,10 +11,10 @@ export function ChatHeader() {
       icon={MessageCircle}
       title="Let's"
       accent="Talk"
-      subtitle="Have a private 1:1 conversation with me through GitHub Discussions. Sign in with your GitHub account to get started. All conversations are private and secure."
+      subtitle="A small private message thread. Sign in with GitHub to start a conversation; messages are kept in this demo's in-memory store and are not persisted across deployments."
       meta={[
-        { icon: Lock, label: 'Private & Secure' },
-        { icon: Github, label: 'GitHub Authentication' },
+        { icon: Lock, label: 'GitHub sign-in' },
+        { icon: Github, label: 'Better Auth' },
       ]}
     />
   );

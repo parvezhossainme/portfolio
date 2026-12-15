@@ -7,11 +7,11 @@ import { PageHeader } from './page-header';
 export function AboutHeader() {
   return (
     <PageHeader
-      badge="About Me"
+      badge="About"
       icon={User}
-      title="Parvez"
+      title="MD Parvez"
       accent="Hossain"
-      subtitle="Full Stack Developer passionate about creating innovative solutions that bridge the gap between complex technology and user-friendly experiences."
+      subtitle="Computer Science and Engineering graduate with a major in Data Science, working across computer vision, applied machine learning, and full-stack development."
     />
   );
 }

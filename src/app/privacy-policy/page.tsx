@@ -8,7 +8,6 @@ export const metadata = buildMetadata({
 import {
   Card,
   CardHeader,
-  CardTitle,
   CardContent,
 } from "@/components/ui/card";
 
@@ -18,7 +17,7 @@ export default function PrivacyPolicy() {
       <div className="transition-all duration-300 ease-out">
       <Card variant="terminal">
         <CardHeader>
-          <CardTitle className="uppercase">Privacy Policy</CardTitle>
+          <h1 className="font-sans text-2xl font-semibold uppercase tracking-wide">Privacy Policy</h1>
         </CardHeader>
         <CardContent>
           <div className="text-base lg:text-lg space-y-4">
@@ -46,7 +45,7 @@ export default function PrivacyPolicy() {
           <p className="mb-2 text-sm">We do not collect personal details about you unless it is necessary to provide a service you requested, required by law, or you voluntarily provide them (for example via a contact form, job application, or purchase). We aim to collect the minimum information needed to fulfil the requested purpose and to retain it only as long as necessary.</p>
 
 
-          <h3 id="toc" className="font-display text-lg font-bold uppercase tracking-wide mt-6">Table of Contents</h3>
+          <h2 id="toc" className="font-display text-lg font-bold uppercase tracking-wide mt-6">Table of Contents</h2>
           <ul className="list-disc list-inside my-3 space-y-1 text-sm">
             <li><Link href="#collection" className="underline text-primary">Information We Collect</Link></li>
             <li><Link href="#use" className="underline text-primary">How We Use Information</Link></li>
@@ -58,11 +57,11 @@ export default function PrivacyPolicy() {
             <li><Link href="#contact" className="underline text-primary">Contact</Link></li>
           </ul>
 
-          <h4 id="collection" className="mt-4 font-semibold">Information We Collect</h4>
+          <h3id="collection" className="mt-4 font-semibold">Information We Collect</h3>
           <p className="mb-2 text-sm">We collect information that you provide directly (for example, when you send messages via contact forms, submit an application, or request services). This may include your name, email, phone number, resume, project details, and billing information when purchasing services. We also automatically collect usage information and technical data (such as IP address, browser type, device identifiers, and pages visited) using server logs and analytics tools. Aggregated or anonymized data may be derived from personal information and used for analytics and site improvement.</p>
 
-          <h4 id="use" className="mt-4 font-semibold">How We Use Information</h4>
-          <p className="mb-2 text-sm">We use collected information to:
+          <h3id="use" className="mt-4 font-semibold">How We Use Information</h3>
+          <div className="mb-2 text-sm">We use collected information to:
             <ul className="list-disc list-inside ml-5 mt-2">
               <li>Provide and maintain our Sites and services.</li>
               <li>Respond to inquiries, proposals, and service requests.</li>
@@ -73,24 +72,24 @@ export default function PrivacyPolicy() {
               <li>Analyze usage to improve performance, design, and content.</li>
               <li>Comply with legal obligations and protect our rights.</li>
             </ul>
-          </p>
+          </div>
 
-          <h4 id="sharing" className="mt-4 font-semibold">Sharing & Third Parties</h4>
+          <h3id="sharing" className="mt-4 font-semibold">Sharing & Third Parties</h3>
           <p className="mb-2 text-sm">We may share your information with trusted third-party service providers who perform services on our behalf (hosting, analytics, payment processors, email delivery). These providers are contractually obligated to protect your data and use it only to provide the agreed services. We may also disclose information when required by law, to respond to legal process, enforce our terms, or protect the rights, property, or safety of our users or others. In the event of a merger, acquisition, or sale of assets, personal data may be transferred as part of that transaction.</p>
 
-          <h4 id="cookies" className="mt-4 font-semibold">Cookies & Tracking</h4>
+          <h3id="cookies" className="mt-4 font-semibold">Cookies & Tracking</h3>
           <p className="mb-2 text-sm">We use cookies and similar tracking technologies to enable core site functionality, remember user preferences, and provide analytics about site usage. You can control or delete cookies through your browser settings. Third-party analytics providers (e.g., Google Analytics) may also drop cookies; consult their privacy policies for details and opt-out options where available.</p>
 
-          <h4 id="security" className="mt-4 font-semibold">Security</h4>
+          <h3id="security" className="mt-4 font-semibold">Security</h3>
           <p className="mb-2 text-sm">We use industry-standard security measures (encryption in transit via HTTPS, access controls, and secure hosting) to protect personal data. We regularly review our security practices but cannot guarantee that unauthorized access, hacking, or data loss will never occur. Report suspected breaches to parvezhossainme@gmail.com immediately.</p>
 
-          <h4 id="rights" className="mt-4 font-semibold">Your Rights</h4>
+          <h3id="rights" className="mt-4 font-semibold">Your Rights</h3>
           <p className="mb-2 text-sm">You may have rights under applicable data protection laws including to access, correct, update, or delete your personal data. Subject to verification and applicable exceptions, you may also have rights to restrict or object to processing and to request portability of your data. To exercise your rights, send a request to parvezhossainme@gmail.com. We may ask for information to verify your identity before fulfilling requests.</p>
 
-          <h4 id="international" className="mt-4 font-semibold">International Users & Transfers</h4>
+          <h3id="international" className="mt-4 font-semibold">International Users & Transfers</h3>
           <p className="mb-2 text-sm">Our Sites are accessible globally and personal data may be transferred to, stored, and processed in India or other countries. We will take steps (such as standard contractual clauses or other appropriate safeguards) when required by law to protect your personal data during cross-border transfers.</p>
 
-          <h4 id="contact" className="mt-4 font-semibold">Contact</h4>
+          <h3id="contact" className="mt-4 font-semibold">Contact</h3>
           <p className="mb-2 text-sm">For privacy requests or questions, contact: <a className="underline text-primary" href="mailto:parvezhossainme@gmail.com">parvezhossainme@gmail.com</a>. For privacy-related disputes, please include sufficient information to identify your request and allow us to respond promptly.</p>
 
           <p className="mt-6 text-sm">We may update this Privacy Policy from time to time. The &quot;Last updated&quot; date at the top indicates the most recent revision; please review this page periodically to stay informed about any changes.</p>

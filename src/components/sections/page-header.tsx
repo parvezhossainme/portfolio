@@ -1,7 +1,4 @@
-"use client";
-
 import type { LucideIcon } from 'lucide-react';
-import { motion } from 'motion/react';
 
 import { Badge } from '@/components/ui/badge';
 
@@ -28,45 +25,33 @@ export function PageHeader({
   meta,
 }: PageHeaderProps) {
   return (
-    <div className="mb-16 text-center">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-      >
-        <Badge variant="outline" className="mb-6">
-          <BadgeIcon className="mr-1 h-3 w-3" />
-          {badge}
-        </Badge>
+    <header className="border-b border-border pb-10">
+      <Badge variant="outline" className="gap-2">
+        <BadgeIcon className="size-3" aria-hidden />
+        {badge}
+      </Badge>
 
-        <h1 className="cyber-chroma mb-6 font-display text-4xl font-black tracking-widest uppercase md:text-5xl lg:text-6xl">
-          {title}{' '}
-          <span className="cyber-text-glow text-neon">{accent}</span>
-        </h1>
+      <h1 className="mt-6 max-w-4xl text-4xl leading-[0.98] font-semibold tracking-[-0.045em] sm:text-5xl lg:text-6xl">
+        {title} <span className="text-muted-foreground">{accent}</span>
+      </h1>
 
-        <p className="mx-auto max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-          {subtitle}
-        </p>
-      </motion.div>
+      <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+        {subtitle}
+      </p>
 
-      {meta && meta.length > 0 && (
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3"
-        >
+      {meta && meta.length > 0 ? (
+        <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
           {meta.map(({ icon: Icon, label }) => (
-            <div
+            <span
               key={label}
-              className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted-foreground"
+              className="inline-flex items-center gap-2 font-mono text-[0.62rem] tracking-[0.14em] text-muted-foreground uppercase"
             >
-              <Icon className="h-4 w-4 text-primary" />
-              <span>{label}</span>
-            </div>
+              <Icon className="size-3.5" aria-hidden />
+              {label}
+            </span>
           ))}
-        </motion.div>
-      )}
-    </div>
+        </div>
+      ) : null}
+    </header>
   );
 }

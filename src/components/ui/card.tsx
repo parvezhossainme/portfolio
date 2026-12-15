@@ -4,16 +4,13 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const cardVariants = cva(
-  "text-card-foreground cyber-chamfer cyber-edge relative flex flex-col gap-6 py-6 transition-all duration-300",
+  "relative flex flex-col gap-6 border text-card-foreground transition-colors duration-200",
   {
     variants: {
       variant: {
-        default:
-          "bg-card [--chamfer-edge:var(--border)] hover:-translate-y-1 hover:[--chamfer-edge:var(--neon)] hover:cyber-glow-sm",
-        terminal:
-          "bg-background pt-12 [--chamfer-edge:var(--border)]",
-        holographic:
-          "bg-muted/30 backdrop-blur-sm [--chamfer-edge:color-mix(in_oklab,var(--neon)_35%,transparent)] cyber-glow-sm",
+        default: "border-border bg-card hover:border-foreground/40",
+        terminal: "border-border bg-card",
+        holographic: "border-foreground/20 bg-card",
       },
     },
     defaultVariants: {
@@ -35,21 +32,6 @@ function Card({
       className={cn(cardVariants({ variant }), className)}
       {...props}
     >
-      {variant === "terminal" && (
-        <div className="absolute inset-x-0 top-0 flex h-8 items-center gap-1.5 border-b border-border/60 bg-muted/40 px-3">
-          <span className="size-2.5 rounded-full bg-destructive/80" />
-          <span className="size-2.5 rounded-full bg-chart-4/80" />
-          <span className="size-2.5 rounded-full bg-primary/80" />
-        </div>
-      )}
-      {variant === "holographic" && (
-        <>
-          <span className="pointer-events-none absolute left-3 top-3 size-3 border-l-2 border-t-2 border-primary/70" />
-          <span className="pointer-events-none absolute right-3 top-3 size-3 border-r-2 border-t-2 border-primary/70" />
-          <span className="pointer-events-none absolute bottom-3 left-3 size-3 border-b-2 border-l-2 border-primary/70" />
-          <span className="pointer-events-none absolute bottom-3 right-3 size-3 border-b-2 border-r-2 border-primary/70" />
-        </>
-      )}
       {children}
     </div>
   )
@@ -60,7 +42,7 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-header"
       className={cn(
-        "@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6",
+        "@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-2 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6",
         className
       )}
       {...props}
@@ -73,7 +55,7 @@ function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-title"
       className={cn(
-        "font-display text-xl leading-tight font-bold tracking-wide sm:text-2xl",
+        "font-sans text-lg leading-snug font-semibold tracking-tight",
         className
       )}
       {...props}
@@ -85,7 +67,7 @@ function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-description"
-      className={cn("text-muted-foreground text-sm", className)}
+      className={cn("text-sm leading-relaxed text-muted-foreground", className)}
       {...props}
     />
   )

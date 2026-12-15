@@ -1,40 +1,37 @@
-"use client";
-
-import { motion } from 'motion/react';
+import { cn } from '@/lib/utils';
 
 interface SectionHeadingProps {
   index: string;
   label: string;
   title: string;
-  accent: string;
   description?: string;
+  className?: string;
 }
 
 export function SectionHeading({
   index,
   label,
   title,
-  accent,
   description,
+  className,
 }: SectionHeadingProps) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.4 }}
-      transition={{ duration: 0.5 }}
-      className="mb-12 max-w-2xl"
-    >
-      <p className="font-mono text-[0.65rem] tracking-[0.4em] uppercase">
-        <span className="text-muted-foreground">[{index}]</span>{' '}
-        <span className="text-primary">{label}</span>
-      </p>
-      <h2 className="mt-3 font-display text-3xl font-black tracking-wide uppercase sm:text-4xl">
-        {title} <span className="cyber-text-glow text-primary">{accent}</span>
-      </h2>
-      {description && (
-        <p className="mt-4 leading-relaxed text-muted-foreground">{description}</p>
-      )}
-    </motion.div>
+    <div className={cn('grid gap-6 lg:grid-cols-12 lg:gap-10', className)}>
+      <div className="lg:col-span-6">
+        <p className="eyebrow">
+          <span className="text-foreground">{index}</span>
+          <span className="mx-2 text-border">/</span>
+          {label}
+        </p>
+        <h2 className="mt-5 max-w-xl text-3xl leading-[1.1] font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
+          {title}
+        </h2>
+      </div>
+      {description ? (
+        <p className="max-w-xl text-base leading-relaxed text-muted-foreground lg:col-span-5 lg:col-start-8 lg:pt-1">
+          {description}
+        </p>
+      ) : null}
+    </div>
   );
 }

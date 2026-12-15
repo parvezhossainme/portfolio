@@ -1,0 +1,106 @@
+/* ==========================================================================
+   Editorial black & white layer
+   Imported from src/app/globals.css.
+
+   The first block intentionally neutralises the previous "cyber" utility
+   vocabulary. A handful of secondary routes still reference those class
+   names, so they are mapped to quiet, monochrome equivalents instead of
+   being left undefined.
+   ========================================================================== */
+
+.cyber-chamfer,
+.cyber-chamfer-sm {
+  position: relative;
+  clip-path: none;
+}
+
+.cyber-edge {
+  position: relative;
+}
+
+.cyber-edge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--chamfer-edge, var(--border));
+  pointer-events: none;
+  transition: border-color 150ms ease;
+}
+
+.cyber-glow-sm,
+.cyber-glow,
+.cyber-glow-secondary,
+.cyber-glow-tertiary {
+  filter: none;
+}
+
+.cyber-text-glow,
+.cyber-chroma,
+.cyber-glitch {
+  text-shadow: none;
+  animation: none;
+}
+
+.cyber-cursor::after {
+  display: none;
+}
+
+.cyber-grid {
+  background-image: none;
+}
+
+.cyber-grid-fade {
+  mask-image: none;
+}
+
+/* --------------------------------------------------------------------------
+   Print — resume route
+   -------------------------------------------------------------------------- */
+@media print {
+  .cyber-grid,
+  .cyber-grid-fade,
+  .no-print {
+    display: none !important;
+  }
+
+  header,
+  footer {
+    display: none !important;
+  }
+
+  :root,
+  .dark {
+    --background: #ffffff;
+    --foreground: #111111;
+    --card: #ffffff;
+    --card-foreground: #111111;
+    --popover: #ffffff;
+    --popover-foreground: #111111;
+    --primary: #111111;
+    --primary-foreground: #ffffff;
+    --secondary: #f2f2f2;
+    --secondary-foreground: #111111;
+    --muted: #f2f2f2;
+    --muted-foreground: #444444;
+    --accent: #f2f2f2;
+    --accent-foreground: #111111;
+    --border: #bbbbbb;
+    --neon: #111111;
+    --neon-secondary: #111111;
+    --neon-tertiary: #111111;
+  }
+
+  * {
+    box-shadow: none !important;
+    filter: none !important;
+    text-shadow: none !important;
+  }
+
+  main {
+    padding-top: 0 !important;
+  }
+
+  a {
+    text-decoration: none !important;
+  }
+}

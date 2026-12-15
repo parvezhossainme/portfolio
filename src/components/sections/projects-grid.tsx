@@ -1,31 +1,27 @@
-"use client";
+'use client';
 
-import { useEffect, useState } from 'react';
-import { motion } from 'motion/react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { useEffect, useMemo, useState } from 'react';
+import {
+  AlertCircle,
+  ExternalLink,
+  GitFork,
+  Github,
+  RefreshCw,
+  Star,
+} from 'lucide-react';
+
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { 
-  Github, 
-  ExternalLink, 
-  Star, 
-  GitFork, 
-  Calendar,
-
-  AlertCircle,
-  X
-} from 'lucide-react';
-import Link from 'next/link';
+import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import Image from 'next/image';
+import { Skeleton } from '@/components/ui/skeleton';
 import {
   Pagination,
   PaginationContent,
-  PaginationLink,
   PaginationItem,
-  PaginationPrevious,
+  PaginationLink,
   PaginationNext,
-
+  PaginationPrevious,
 } from '@/components/ui/pagination';
 
 interface GitHubRepo {
@@ -44,101 +40,94 @@ interface GitHubRepo {
   pushed_at: string;
 }
 
+const PAGE_SIZE = 9;
+
 export function ProjectsGrid() {
   const [projects, setProjects] = useState<GitHubRepo[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
-  const [allTopics, setAllTopics] = useState<string[]>([]);
   const [search, setSearch] = useState('');
-  const [showTags, setShowTags] = useState(false);
+  const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
-  const pageSize = 12;
 
   useEffect(() => {
     async function fetchProjects() {
       try {
         const response = await fetch('/api/projects');
-        if (!response.ok) {
-          throw new Error('Failed to fetch projects');
-        }
-        const data = await response.json();
-        setProjects(data);
-        // Collect all topics from all projects, remove duplicates
-        const topicsSet = new Set<string>();
-        data.forEach((project: GitHubRepo) => {
-          project.topics.forEach(topic => topicsSet.add(topic));
-        });
-        setAllTopics(Array.from(topicsSet).sort());
+        if (!response.ok) throw new Error('The GitHub API is unavailable right now.');
+
+        const data = (await response.json()) as GitHubRepo[];
+        setProjects(Array.isArray(data) ? data : []);
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Something went wrong');
+        setError(err instanceof Error ? err.message : 'Something went wrong.');
       } finally {
         setLoading(false);
       }
     }
+
     fetchProjects();
   }, []);
 
-  // Remove filtering, always display all repos
-  const displayedProjects = projects;
-  const totalPages = Math.ceil(displayedProjects.length / pageSize);
-  const paginatedProjects = displayedProjects.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [search, selectedTopic]);
+
+  const topics = useMemo(() => {
+    const counts = new Map<string, number>();
+    projects.forEach((project) => {
+      (project.topics ?? []).forEach((topic) => {
+        counts.set(topic, (counts.get(topic) ?? 0) + 1);
+      });
+    });
+
+    return Array.from(counts.entries())
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 18)
+      .map(([topic]) => topic);
+  }, [projects]);
+
+  const filtered = useMemo(() => {
+    const query = search.trim().toLowerCase();
+
+    return projects.filter((project) => {
+      const topics = project.topics ?? [];
+      const matchesTopic = !selectedTopic || topics.includes(selectedTopic);
+      if (!matchesTopic) return false;
+      if (!query) return true;
+
+      return [
+        project.name,
+        project.description ?? '',
+        project.language ?? '',
+        ...topics,
+      ]
+        .join(' ')
+        .toLowerCase()
+        .includes(query);
+    });
+  }, [projects, search, selectedTopic]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginated = filtered.slice(
+    (safePage - 1) * PAGE_SIZE,
+    safePage * PAGE_SIZE
+  );
 
   if (loading) {
     return (
-      <div className="mb-6">
-        {/* Centered Search Bar with icon, like PostsSearch */}
-        <div className="relative max-w-md mx-auto mb-2">
-          <span className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 font-mono text-sm text-primary">&gt;</span>
-          <Input
-            type="text"
-            placeholder="Search projects..."
-            value={search}
-            onChange={e => setSearch(e.target.value)}
-            className="pl-8"
-            disabled
-          />
+      <div>
+        <div className="border-b border-border pb-6">
+          <Skeleton className="h-11 w-full max-w-sm" />
+          <div className="mt-4 flex flex-wrap gap-2">
+            {Array.from({ length: 6 }).map((_, index) => (
+              <Skeleton key={index} className="h-7 w-20" />
+            ))}
+          </div>
         </div>
-        {/* Skeleton for filter bar */}
-        <div className="flex flex-wrap gap-2 mb-4">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <Button key={i} disabled className="rounded-full px-4 py-1 text-xs opacity-50">
-              <span className="sr-only">Loading</span>
-              <span className="animate-pulse">&nbsp;</span>
-            </Button>
-          ))}
-        </div>
-        {/* Skeleton grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {Array.from({ length: 8 }).map((_, i) => (
-            <Card key={i} variant="terminal" className="h-full min-h-[420px] flex-1 overflow-hidden">
-              <div className="relative mb-2 h-32 w-full overflow-hidden">
-                <div className="h-full w-full animate-pulse bg-muted" />
-              </div>
-              <CardHeader className="relative space-y-4 flex-1">
-                <div className="space-y-2 flex-1">
-                  <div className="h-5 w-3/4 bg-muted rounded animate-pulse mb-2" />
-                  <div className="h-4 w-full bg-muted rounded animate-pulse" />
-                </div>
-                <div className="flex items-center gap-2 text-sm text-muted-foreground ml-4">
-                  <div className="h-4 w-8 bg-muted rounded animate-pulse" />
-                </div>
-              </CardHeader>
-              <CardContent className="relative space-y-4 flex-1 flex flex-col justify-between">
-                <div className="flex flex-wrap gap-2">
-                  <div className="h-4 w-16 bg-muted rounded-full animate-pulse" />
-                  <div className="h-4 w-12 bg-muted rounded-full animate-pulse" />
-                  <div className="h-4 w-10 bg-muted rounded-full animate-pulse" />
-                </div>
-                <div className="flex items-center gap-4 text-xs text-muted-foreground">
-                  <div className="h-4 w-20 bg-muted rounded animate-pulse" />
-                  <div className="h-4 w-14 bg-muted rounded animate-pulse" />
-                </div>
-                <div className="flex items-center gap-3 pt-4">
-                  <div className="h-9 w-full bg-muted rounded-lg animate-pulse" />
-                </div>
-              </CardContent>
-            </Card>
+        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {Array.from({ length: 6 }).map((_, index) => (
+            <Skeleton key={index} className="min-h-64" />
           ))}
         </div>
       </div>
@@ -147,318 +136,252 @@ export function ProjectsGrid() {
 
   if (error) {
     return (
-      <div className="flex items-center justify-center min-h-[400px]">
-        <div className="text-center space-y-4">
-          <AlertCircle className="h-12 w-12 text-destructive mx-auto" />
-          <h3 className="font-display text-lg font-bold uppercase tracking-wide">Unable to load projects</h3>
-          <p className="text-muted-foreground font-mono text-sm">{error}</p>
-          <Button 
-            onClick={() => window.location.reload()} 
-            variant="outline"
-            className="mt-4"
-          >
-            Try Again
-          </Button>
-        </div>
+      <div className="flex min-h-80 flex-col items-center justify-center border border-border px-6 py-16 text-center">
+        <AlertCircle className="size-6 text-muted-foreground" aria-hidden />
+        <h2 className="mt-4 text-lg font-semibold">Unable to load repositories</h2>
+        <p className="mt-2 max-w-md text-sm text-muted-foreground">{error}</p>
+        <Button
+          type="button"
+          variant="outline"
+          className="mt-6"
+          onClick={() => window.location.reload()}
+        >
+          <RefreshCw className="size-3.5" />
+          Try again
+        </Button>
       </div>
     );
   }
 
   return (
-    <>
-      {/* Projects Search Bar & Tag Filter (mobile) */}
-      <div className="mb-6">
-        {/* Centered Search Bar with icon, like PostsSearch */}
-        <div className="relative max-w-md mx-auto mb-2">
-          <span className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 font-mono text-sm text-primary">&gt;</span>
-          <Input
-            type="text"
-            placeholder="Search projects..."
-            value={search}
-            onChange={e => setSearch(e.target.value)}
-            className="pl-8"
-          />
-        </div>
-        <div className="flex sm:hidden justify-between items-center mb-2">
-          <button
-            className="cyber-chamfer-sm px-4 py-2 border border-border font-mono text-xs font-medium uppercase tracking-wider transition-colors bg-primary text-primary-foreground border-border"
-            onClick={() => setShowTags((v) => !v)}
-            aria-label="Toggle tags filter"
-          >
-            {showTags ? 'Hide Tags' : 'Show Tags'}
-          </button>
-          <button
-            className={`cyber-chamfer-sm px-4 py-2 border border-border font-mono text-xs font-medium uppercase tracking-wider transition-colors ${selectedTopic === null ? 'bg-background text-foreground' : 'bg-primary text-primary-foreground'} border-border`}
-            onClick={() => setSelectedTopic(null)}
-          >
-            Clear Filter
-          </button>
-        </div>
-        {/* Mobile: collapsible tags, left aligned, only show once */}
-        {showTags && (
-          <div className="flex flex-wrap items-center gap-3 mt-2 justify-start sm:hidden">
-            {allTopics.map((topic) => (
-              <Button
-                key={topic}
-                variant={selectedTopic === topic ? 'default' : 'outline'}
-                size="sm"
-                onClick={() => setSelectedTopic(topic)}
-                className="text-xs h-7"
-              >
-                {topic}
-              </Button>
-            ))}
-            {(search || selectedTopic) && (
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => { setSearch(''); setSelectedTopic(null); }}
-                className="text-xs h-7 text-muted-foreground hover:text-foreground"
-              >
-                <X className="h-3 w-3 mr-1" />
-                Clear
-              </Button>
-            )}
+    <div>
+      <div className="border-b border-border pb-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="relative w-full max-w-sm">
+            <span
+              aria-hidden
+              className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 font-mono text-sm text-muted-foreground"
+            >
+              &gt;
+            </span>
+            <Input
+              type="search"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Search repositories…"
+              aria-label="Search repositories"
+              className="pl-8"
+            />
           </div>
-        )}
-        {/* Desktop: tag bar, left aligned, only show once */}
-        <div className="hidden sm:flex flex-wrap items-center gap-3 mt-4 justify-start">
+
+          <p className="font-mono text-[0.62rem] tracking-[0.14em] text-muted-foreground uppercase">
+            {filtered.length} {filtered.length === 1 ? 'repository' : 'repositories'}
+          </p>
+        </div>
+
+        <div className="mt-5 flex flex-wrap gap-2" aria-label="Filter by topic">
           <button
-            className="cyber-chamfer-sm px-4 py-2 border border-border font-mono text-xs font-medium uppercase tracking-wider transition-colors bg-primary text-primary-foreground border-border"
-            onClick={() => setShowTags((v) => !v)}
-            aria-label="Toggle tags filter desktop"
-          >
-            {showTags ? 'Hide Tags' : 'Show Tags'}
-          </button>
-          <button
-            className={`cyber-chamfer-sm px-4 py-2 border border-border font-mono text-xs font-medium uppercase tracking-wider transition-colors ${selectedTopic === null ? 'bg-background text-foreground' : 'bg-primary text-primary-foreground'} border-border`}
+            type="button"
             onClick={() => setSelectedTopic(null)}
+            aria-pressed={selectedTopic === null}
+            className={`border px-3 py-1.5 font-mono text-[0.6rem] tracking-[0.12em] uppercase transition-colors ${
+              selectedTopic === null
+                ? 'border-foreground bg-foreground text-background'
+                : 'border-border text-muted-foreground hover:border-foreground hover:text-foreground'
+            }`}
           >
-            Clear Filter
+            All
           </button>
-          {showTags && allTopics.map((topic) => (
-            <Button
+          {topics.map((topic) => (
+            <button
               key={topic}
-              variant={selectedTopic === topic ? 'default' : 'outline'}
-              size="sm"
+              type="button"
               onClick={() => setSelectedTopic(topic)}
-              className="text-xs h-7"
+              aria-pressed={selectedTopic === topic}
+              className={`border px-3 py-1.5 font-mono text-[0.6rem] tracking-[0.12em] uppercase transition-colors ${
+                selectedTopic === topic
+                  ? 'border-foreground bg-foreground text-background'
+                  : 'border-border text-muted-foreground hover:border-foreground hover:text-foreground'
+              }`}
             >
               {topic}
-            </Button>
+            </button>
           ))}
-          {(search || selectedTopic) && showTags && (
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => { setSearch(''); setSelectedTopic(null); }}
-              className="text-xs h-7 text-muted-foreground hover:text-foreground"
-            >
-              <X className="h-3 w-3 mr-1" />
-              Clear
-            </Button>
-          )}
         </div>
-        {/* Active Filters */}
+
         {(search || selectedTopic) && (
-          <div className="flex flex-wrap items-center gap-2 mt-2 justify-start">
-            <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Active filters:</span>
-            {search && (
-              <Badge variant="secondary" className="text-xs">
-                Search: &quot;{search}&quot;
-              </Badge>
-            )}
-            {selectedTopic && (
-              <Badge variant="secondary" className="text-xs">
-                Tag: {selectedTopic}
-              </Badge>
-            )}
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <span className="font-mono text-[0.58rem] tracking-[0.14em] text-muted-foreground uppercase">
+              Active:
+            </span>
+            {search ? (
+              <Badge variant="secondary">Search: {search}</Badge>
+            ) : null}
+            {selectedTopic ? (
+              <Badge variant="secondary">Topic: {selectedTopic}</Badge>
+            ) : null}
+            <button
+              type="button"
+              onClick={() => {
+                setSearch('');
+                setSelectedTopic(null);
+              }}
+              className="font-mono text-[0.58rem] tracking-[0.12em] text-muted-foreground uppercase underline underline-offset-4 transition-colors hover:text-foreground"
+            >
+              Clear
+            </button>
           </div>
         )}
       </div>
-      {/* Projects Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {paginatedProjects.map((project, index) => (
-          <motion.div
-            key={project.id}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: index * 0.1 }}
-            className="h-full flex flex-col"
+
+      {paginated.length === 0 ? (
+        <div className="mt-8 border border-border px-6 py-16 text-center">
+          <p className="text-sm text-muted-foreground">
+            No repositories match this filter.
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setSearch('');
+              setSelectedTopic(null);
+            }}
+            className="mt-4 font-mono text-[0.62rem] tracking-[0.14em] uppercase underline underline-offset-4"
           >
-            <Card variant="terminal" className="group h-full min-h-[420px] flex-1 overflow-hidden hover:-translate-y-1 hover:[--chamfer-edge:var(--neon)] hover:cyber-glow-sm">
-              <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-neon-secondary/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-              {/* Always show preview image for all repos */}
-              <div className="relative h-32 w-full overflow-hidden mb-2">
-                <Image
-                  src={`https://opengraph.githubassets.com/1/${project.full_name}`}
-                  alt={project.name}
-                  width={400}
-                  height={128}
-                  className="h-full w-full object-cover"
-                  priority={index < 4}
-                  unoptimized
-                />
+            Clear filters
+          </button>
+        </div>
+      ) : (
+        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {paginated.map((project) => (
+            <Card key={project.id} className="h-full p-6">
+              <div className="flex items-start justify-between gap-4">
+                <h2 className="text-lg leading-snug font-semibold tracking-tight">
+                  <a
+                    href={project.html_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="decoration-border underline-offset-4 transition-colors hover:underline"
+                  >
+                    {project.name}
+                  </a>
+                </h2>
+                <span className="flex shrink-0 items-center gap-1 font-mono text-[0.62rem] text-muted-foreground">
+                  <Star className="size-3" aria-hidden />
+                  {project.stargazers_count}
+                </span>
               </div>
-              <CardHeader className="relative space-y-4 flex-1">
-                <div className="flex items-start justify-between">
-                  <div className="space-y-2 flex-1">
-                    <CardTitle className="text-lg group-hover:text-primary transition-colors line-clamp-1">
-                      {project.name}
-                    </CardTitle>
-                    <CardDescription className="line-clamp-2 leading-relaxed">
-                      {project.description || 'No description available'}
-                    </CardDescription>
-                  </div>
-                  <div className="flex items-center gap-2 text-sm text-muted-foreground ml-4">
-                    <Star className="h-3 w-3" />
-                    <span>{project.stargazers_count}</span>
-                  </div>
+
+              <p className="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+                {project.description || 'No description provided.'}
+              </p>
+
+              <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[0.58rem] tracking-[0.1em] text-muted-foreground uppercase">
+                {project.language ? (
+                  <span className="flex items-center gap-1.5">
+                    <span className="size-1.5 bg-foreground/60" aria-hidden />
+                    {project.language}
+                  </span>
+                ) : null}
+                <span className="flex items-center gap-1">
+                  <GitFork className="size-3" aria-hidden />
+                  {project.forks_count}
+                </span>
+                <span>Updated {formatDate(project.updated_at)}</span>
+              </div>
+
+              {(project.topics ?? []).length > 0 ? (
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {(project.topics ?? []).slice(0, 3).map((topic) => (
+                    <Badge key={topic} variant="outline" className="text-[0.55rem]">
+                      {topic}
+                    </Badge>
+                  ))}
                 </div>
-                {project.language && (
-                  <div className="flex items-center gap-2">
-                    <div
-                      className="size-3 rounded-full"
-                      style={{ backgroundColor: getLanguageColor(project.language) }}
-                    />
-                    <span className="text-sm text-muted-foreground">{project.language}</span>
-                  </div>
-                )}
-              </CardHeader>
-              <CardContent className="relative space-y-4 flex-1 flex flex-col justify-between">
-                {project.topics.length > 0 && (
-                  <div className="flex flex-wrap gap-2">
-                    {project.topics.slice(0, 3).map((topic) => (
-                      <Badge 
-                        key={topic} 
-                        variant="secondary" 
-                        className="text-xs bg-muted/50 hover:bg-muted/70 transition-colors"
-                      >
-                        {topic}
-                      </Badge>
-                    ))}
-                    {project.topics.length > 3 && (
-                      <Badge variant="outline" className="text-xs">
-                        +{project.topics.length - 3}
-                      </Badge>
-                    )}
-                  </div>
-                )}
-                <div className="flex items-center gap-4 text-xs text-muted-foreground">
-                  <div className="flex items-center gap-1">
-                    <Calendar className="h-3 w-3" />
-                    <span>Updated {formatDate(project.updated_at)}</span>
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <GitFork className="h-3 w-3" />
-                    <span>{project.forks_count}</span>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3 pt-4">
-                  <Button asChild size="sm" variant="outline" className="flex-1">
-                    <Link 
-                      href={project.html_url} 
-                      target="_blank" 
+              ) : null}
+
+              <div className="mt-5 flex items-center gap-2 border-t border-border pt-4">
+                <Button asChild size="sm" variant="outline" className="flex-1">
+                  <a
+                    href={project.html_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Github className="size-3" />
+                    Code
+                  </a>
+                </Button>
+                {project.homepage ? (
+                  <Button asChild size="sm" className="flex-1">
+                    <a
+                      href={project.homepage}
+                      target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-2"
                     >
-                      <Github className="h-3 w-3" />
-                      Code
-                    </Link>
+                      <ExternalLink className="size-3" />
+                      Live
+                    </a>
                   </Button>
-                  {project.homepage && (
-                    <Button asChild size="sm" className="flex-1">
-                      <Link 
-                        href={project.homepage} 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        className="flex items-center justify-center gap-2"
-                      >
-                        <ExternalLink className="h-3 w-3" />
-                        Live
-                      </Link>
-                    </Button>
-                  )}
-                </div>
-              </CardContent>
+                ) : null}
+              </div>
             </Card>
-          </motion.div>
-        ))}
-      </div>
-      {/* Pagination Controls */}
-      {totalPages > 1 && (
-        <Pagination className="mt-8">
+          ))}
+        </div>
+      )}
+
+      {totalPages > 1 ? (
+        <Pagination className="mt-10">
           <PaginationContent>
             <PaginationItem>
               <PaginationPrevious
                 href="#"
-                onClick={e => {
-                  e.preventDefault();
-                  if (currentPage > 1) setCurrentPage(p => Math.max(1, p - 1));
+                onClick={(event) => {
+                  event.preventDefault();
+                  if (safePage > 1) setCurrentPage(safePage - 1);
                 }}
-                className={currentPage === 1 ? 'pointer-events-none opacity-50' : ''}
+                className={safePage === 1 ? 'pointer-events-none opacity-40' : ''}
               />
             </PaginationItem>
-            {Array.from({ length: totalPages }).map((_, i) => (
-              <PaginationItem key={i}>
+            {Array.from({ length: totalPages }).map((_, index) => (
+              <PaginationItem key={index}>
                 <PaginationLink
                   href="#"
-                  isActive={currentPage === i + 1}
-                  onClick={e => { e.preventDefault(); setCurrentPage(i + 1); }}
+                  isActive={safePage === index + 1}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    setCurrentPage(index + 1);
+                  }}
                 >
-                  {i + 1}
+                  {index + 1}
                 </PaginationLink>
               </PaginationItem>
             ))}
             <PaginationItem>
               <PaginationNext
                 href="#"
-                onClick={e => {
-                  e.preventDefault();
-                  if (currentPage < totalPages) setCurrentPage(p => Math.min(totalPages, p + 1));
+                onClick={(event) => {
+                  event.preventDefault();
+                  if (safePage < totalPages) setCurrentPage(safePage + 1);
                 }}
-                className={currentPage === totalPages ? 'pointer-events-none opacity-50' : ''}
+                className={
+                  safePage === totalPages ? 'pointer-events-none opacity-40' : ''
+                }
               />
             </PaginationItem>
           </PaginationContent>
         </Pagination>
-      )}
-    </>
+      ) : null}
+    </div>
   );
 }
 
 function formatDate(dateString: string): string {
   const date = new Date(dateString);
   const now = new Date();
-  const diffInDays = Math.floor((now.getTime() - date.getTime()) / (1000 * 60 * 60 * 24));
-  
-  if (diffInDays === 0) return 'today';
-  if (diffInDays === 1) return 'yesterday';
-  if (diffInDays < 30) return `${diffInDays} days ago`;
-  if (diffInDays < 365) return `${Math.floor(diffInDays / 30)} months ago`;
-  return `${Math.floor(diffInDays / 365)} years ago`;
-}
+  const days = Math.floor((now.getTime() - date.getTime()) / 86_400_000);
 
-function getLanguageColor(language: string): string {
-  const colors: Record<string, string> = {
-    TypeScript: '#3178c6',
-    JavaScript: '#f1e05a',
-    Python: '#3572a5',
-    Java: '#b07219',
-    'C#': '#239120',
-    Go: '#00add8',
-    Rust: '#dea584',
-    PHP: '#4f5d95',
-    Ruby: '#701516',
-    Swift: '#ffac45',
-    Kotlin: '#A97BFF',
-    Dart: '#00B4AB',
-    CSS: '#1572b6',
-    HTML: '#e34c26',
-    Vue: '#4FC08D',
-    React: '#61DAFB',
-    Svelte: '#ff3e00',
-  };
-  
-  return colors[language] || '#6b7280';
+  if (days <= 0) return 'today';
+  if (days === 1) return 'yesterday';
+  if (days < 30) return `${days} days ago`;
+  if (days < 365) return `${Math.floor(days / 30)} months ago`;
+  return `${Math.floor(days / 365)} years ago`;
 }

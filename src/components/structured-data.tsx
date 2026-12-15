@@ -10,7 +10,7 @@ export function StructuredData() {
     name: siteConfig.author,
     url,
     image: siteConfig.author_img,
-    jobTitle: 'Full Stack Developer',
+    jobTitle: 'Computer Science Graduate — Data Science, AI/ML & Full-Stack Development',
     description: siteConfig.description,
     email: siteConfig.links.email.replace(/^mailto:/, ''),
     sameAs: [
@@ -18,7 +18,26 @@ export function StructuredData() {
       siteConfig.links.linkedin,
       siteConfig.links.website,
     ],
-    knowsAbout: siteConfig.keywords,
+    alumniOf: [
+      {
+        '@type': 'CollegeOrUniversity',
+        name: 'United International University',
+      },
+      {
+        '@type': 'EducationalOrganization',
+        name: 'Notre Dame College',
+      },
+    ],
+    knowsAbout: [
+      'Computer Science',
+      'Data Science',
+      'Machine Learning',
+      'Computer Vision',
+      'Full-Stack Development',
+      'Next.js',
+      'Python',
+      'PostgreSQL',
+    ],
   };
 
   const website = {

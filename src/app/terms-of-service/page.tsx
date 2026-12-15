@@ -8,7 +8,6 @@ export const metadata = buildMetadata({
 import {
   Card,
   CardHeader,
-  CardTitle,
   CardContent,
 } from "@/components/ui/card";
 
@@ -18,7 +17,7 @@ export default function TermsOfService() {
       <div className="transition-all duration-300 ease-out">
       <Card variant="terminal">
         <CardHeader>
-          <CardTitle className="uppercase">Terms of Service</CardTitle>
+          <h1 className="font-sans text-2xl font-semibold uppercase tracking-wide">Terms of Service</h1>
         </CardHeader>
         <CardContent>
           <div className="text-base lg:text-lg space-y-4">
@@ -30,7 +29,7 @@ export default function TermsOfService() {
           <p className="mb-2 text-sm font-medium">Minimal collection statement</p>
           <p className="mb-2 text-sm">We do not collect personal details about you unless it is necessary to provide a service you requested, required by law, or you voluntarily provide them.</p>
 
-          <h3 id="toc" className="font-display text-lg font-bold uppercase tracking-wide mt-6">Table of Contents</h3>
+          <h2 id="toc" className="font-display text-lg font-bold uppercase tracking-wide mt-6">Table of Contents</h2>
           <ul className="list-disc list-inside my-3 space-y-1 text-sm">
             <li><Link href="#acceptance" className="underline text-primary">Acceptance of Terms</Link></li>
             <li><Link href="#services" className="underline text-primary">Services & Offers</Link></li>
@@ -44,34 +43,34 @@ export default function TermsOfService() {
             <li><Link href="#contact" className="underline text-primary">Contact</Link></li>
           </ul>
 
-          <h4 id="acceptance" className="mt-4 font-semibold">Acceptance of Terms</h4>
+          <h3id="acceptance" className="mt-4 font-semibold">Acceptance of Terms</h3>
           <p className="mb-2 text-sm">By accessing the Sites you agree to these Terms. If you do not agree, do not use the Sites.</p>
 
-          <h4 id="services" className="mt-4 font-semibold">Services & Offers</h4>
+          <h3id="services" className="mt-4 font-semibold">Services & Offers</h3>
           <p className="mb-2 text-sm">We may provide consulting, project work, or other services. Specific scopes, deliverables, timelines, and prices are governed by separate agreements or quotes.</p>
 
-          <h4 id="payments" className="mt-4 font-semibold">Payments</h4>
+          <h3id="payments" className="mt-4 font-semibold">Payments</h3>
           <p className="mb-2 text-sm">Payments for services are due as stated in the applicable invoice or quote. We accept payment via the methods specified at the time of purchase (e.g., bank transfer, card payments through third-party gateways). You agree to provide accurate billing information and to promptly notify us of any billing disputes.</p>
 
-          <h4 id="refunds" className="mt-4 font-semibold">Refunds</h4>
+          <h3id="refunds" className="mt-4 font-semibold">Refunds</h3>
           <p className="mb-2 text-sm">As stated in our <a className="underline text-primary" href="/refund-policy">Refund Policy</a>, we generally do not offer refunds. If you believe you are entitled to a refund due to a billing error, duplicate charge, or as required by law, follow the procedure in the Refund Policy. Refund requests can be emailed to <a className="underline text-primary" href="mailto:parvezhossainme@gmail.com">parvezhossainme@gmail.com</a>.</p>
 
-          <h4 id="user-content" className="mt-4 font-semibold">User Content</h4>
+          <h3id="user-content" className="mt-4 font-semibold">User Content</h3>
           <p className="mb-2 text-sm">You are responsible for any content you submit. You grant us a non-exclusive license to use such content for the purposes of providing the services and promoting our work, subject to privacy commitments.</p>
 
-          <h4 id="limitation" className="mt-4 font-semibold">Limitation of Liability</h4>
+          <h3id="limitation" className="mt-4 font-semibold">Limitation of Liability</h3>
           <p className="mb-2 text-sm">To the fullest extent permitted by law, we are not liable for indirect, incidental, or consequential damages arising from your use of the Sites or services. Our total liability for direct damages is limited to the fees paid for the relevant services.</p>
 
-          <h4 id="termination" className="mt-4 font-semibold">Termination</h4>
+          <h3id="termination" className="mt-4 font-semibold">Termination</h3>
           <p className="mb-2 text-sm">We may suspend or terminate access to the Sites for breach of these Terms or for any lawful reason with notice where required by law.</p>
 
-          <h4 id="governing" className="mt-4 font-semibold">Governing Law & Dispute Resolution</h4>
+          <h3id="governing" className="mt-4 font-semibold">Governing Law & Dispute Resolution</h3>
           <p className="mb-2 text-sm">These Terms are governed by the laws of India. For users outside India, you agree that Indian law will govern disputes arising out of these Terms unless local mandatory consumer protection laws provide otherwise. Parties agree to attempt to resolve disputes through good-faith negotiation before initiating litigation; exclusive jurisdiction may be specified in separate service agreements.</p>
 
-          <h4 id="changes" className="mt-4 font-semibold">Changes to Terms</h4>
+          <h3id="changes" className="mt-4 font-semibold">Changes to Terms</h3>
           <p className="mb-2 text-sm">We may modify these Terms; material changes will be posted and effective as stated. Continued use of the Sites after changes constitutes acceptance.</p>
 
-          <h4 id="contact" className="mt-4 font-semibold">Contact</h4>
+          <h3id="contact" className="mt-4 font-semibold">Contact</h3>
           <p className="mb-2 text-sm">For questions about these Terms or to serve legal notices: <a className="underline text-primary" href="mailto:parvezhossainme@gmail.com">parvezhossainme@gmail.com</a>. For refund enquiries: <a className="underline text-primary" href="mailto:parvezhossainme@gmail.com">parvezhossainme@gmail.com</a>.</p>
 
           <p className="mt-6 text-sm">These Terms may change from time to time. We will post updates here and the &quot;Last updated&quot; date reflects the most recent revision; please check this page periodically.</p>

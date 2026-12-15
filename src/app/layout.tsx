@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Orbitron, JetBrains_Mono, Share_Tech_Mono } from "next/font/google";
+import { Inter_Tight, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from '@/components/theme-provider';
 import { Navbar } from '@/components/sections/navbar';
@@ -9,8 +9,8 @@ import { CommandPalette } from '@/components/sections/command-palette';
 import { StructuredData } from '@/components/structured-data';
 import { Analytics } from '@/components/analytics';
 
-const orbitron = Orbitron({
-  variable: "--font-orbitron",
+const interTight = Inter_Tight({
+  variable: "--font-inter-tight",
   subsets: ["latin"],
   display: "swap",
 });
@@ -18,13 +18,6 @@ const orbitron = Orbitron({
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
-  display: "swap",
-});
-
-const shareTechMono = Share_Tech_Mono({
-  variable: "--font-share-tech-mono",
-  subsets: ["latin"],
-  weight: "400",
   display: "swap",
 });
 
@@ -36,12 +29,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${orbitron.variable} ${jetbrainsMono.variable} ${shareTechMono.variable} antialiased min-h-screen bg-background text-foreground`}>
+    <html lang="en" id="top" suppressHydrationWarning>
+      <body
+        className={`${interTight.variable} ${jetbrainsMono.variable} min-h-screen bg-background text-foreground antialiased`}
+      >
         <ThemeProvider>
+          <a
+            href="#main"
+            className="sr-only z-[200] bg-foreground px-4 py-3 font-mono text-xs tracking-wider text-background uppercase focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+          >
+            Skip to content
+          </a>
           <StructuredData />
           <Navbar />
-          <main>{children}</main>
+          <main id="main">{children}</main>
           <FooterSection />
           <CommandPalette />
         </ThemeProvider>
