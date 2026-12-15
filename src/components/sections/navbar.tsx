@@ -3,7 +3,17 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, Search, X } from 'lucide-react';
+import {
+  FileText,
+  Github,
+  Globe,
+  Linkedin,
+  Mail,
+  Menu,
+  Search,
+  X,
+  type LucideIcon,
+} from 'lucide-react';
 
 import { siteConfig } from '@/config/site.config';
 import { cn } from '@/lib/utils';
@@ -11,6 +21,32 @@ import { ThemeToggle } from './theme-toggle';
 import { OPEN_COMMAND_PALETTE_EVENT } from './command-palette';
 
 const SECTION_IDS = ['about', 'expertise', 'projects', 'education', 'contact'];
+
+const socialIcons: Record<string, LucideIcon> = {
+  github: Github,
+  linkedin: Linkedin,
+  globe: Globe,
+  mail: Mail,
+};
+
+const navItems = siteConfig.navigation.filter((item) => item.href !== '/resume');
+
+const iconLinks = [
+  ...siteConfig.social
+    .filter((social) => ['github', 'linkedin', 'globe'].includes(social.icon ?? ''))
+    .map((social) => ({
+      label: social.label,
+      href: social.url,
+      icon: socialIcons[social.icon ?? 'globe'] ?? Globe,
+      external: !social.url.startsWith('mailto:'),
+    })),
+  {
+    label: 'Resume',
+    href: '/resume',
+    icon: FileText,
+    external: false,
+  },
+];
 
 function hrefToId(href: string) {
   return href.includes('#') ? href.split('#')[1] : '';
@@ -71,70 +107,82 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
-      <div className="container-editorial flex h-16 items-center justify-between gap-4 md:h-[4.5rem]">
+    <header className="sticky top-0 z-50 bg-background/85 backdrop-blur-md">
+      <div className="container-editorial flex h-[4.5rem] items-center justify-between gap-3 md:h-20">
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-3"
+          className="group flex min-w-0 shrink items-center font-mono text-[0.95rem] font-bold tracking-wider sm:text-lg"
           aria-label={`${siteConfig.author} — home`}
         >
-          <span className="flex size-9 items-center justify-center bg-foreground font-mono text-[0.7rem] font-semibold tracking-[0.08em] text-background">
-            PH
+          <span className="mr-1.5 text-signal" aria-hidden>
+            &gt;
           </span>
-          <span className="hidden flex-col leading-none sm:flex">
-            <span className="font-mono text-[0.62rem] tracking-[0.22em] text-muted-foreground uppercase">
-              MD Parvez
-            </span>
-            <span className="mt-1 text-[0.9rem] font-semibold tracking-[0.08em] uppercase">
-              Hossain
-            </span>
+          <span className="truncate text-foreground transition-colors group-hover:text-signal">
+            parvezhossainme
+          </span>
+          <span className="hero-cursor ml-0.5" aria-hidden>
+            _
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
-          {siteConfig.navigation.map((item) =>
-            item.href === '/resume' ? null : (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={isActive(item.href) ? 'true' : undefined}
-                className={cn(
-                  'relative py-2 font-mono text-[0.68rem] tracking-[0.16em] uppercase transition-colors',
-                  isActive(item.href)
-                    ? 'text-foreground'
-                    : 'text-muted-foreground hover:text-foreground'
-                )}
-              >
-                {item.label}
-                <span
-                  className={cn(
-                    'absolute inset-x-0 -bottom-px h-px origin-left bg-foreground transition-transform duration-200',
-                    isActive(item.href) ? 'scale-x-100' : 'scale-x-0'
-                  )}
-                  aria-hidden
-                />
-              </Link>
-            )
-          )}
+        <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex">
+          {navItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={isActive(item.href) ? 'true' : undefined}
+              className={cn(
+                'font-mono text-[0.9rem] font-bold tracking-wider uppercase transition-colors',
+                isActive(item.href)
+                  ? 'text-signal'
+                  : 'text-dim hover:text-foreground'
+              )}
+            >
+              {isActive(item.href) ? (
+                <span className="mr-1 text-signal" aria-hidden>
+                  {'//'}
+                </span>
+              ) : null}
+              {item.label}
+            </Link>
+          ))}
         </nav>
 
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1.5">
+          <div className="mr-1 hidden items-center gap-1.5 xl:flex">
+            {iconLinks.map(({ label, href, icon: Icon, external }) => (
+              <Link
+                key={label}
+                href={href}
+                aria-label={label}
+                {...(external
+                  ? { target: '_blank', rel: 'noopener noreferrer' }
+                  : {})}
+                className="icon-btn"
+              >
+                <Icon className="size-[1.15rem]" aria-hidden />
+              </Link>
+            ))}
+          </div>
+
           <button
             type="button"
             onClick={() => window.dispatchEvent(new Event(OPEN_COMMAND_PALETTE_EVENT))}
             aria-label="Open command palette"
-            className="hidden size-10 items-center justify-center text-muted-foreground transition-colors hover:text-foreground sm:flex"
+            className="icon-btn hidden sm:inline-flex"
           >
-            <Search className="size-[1.05rem]" />
+            <Search className="size-[1.15rem]" aria-hidden />
           </button>
 
-          <ThemeToggle />
+          <ThemeToggle className="icon-btn" />
 
           <Link
-            href="/resume"
-            className="ml-2 hidden h-9 items-center border border-foreground px-4 font-mono text-[0.65rem] tracking-[0.16em] uppercase transition-colors hover:bg-foreground hover:text-background md:inline-flex"
+            href="/#contact"
+            className="ml-1 hidden h-10 items-center gap-1 border border-border px-4 font-mono text-[0.8rem] font-bold tracking-wider text-foreground transition-colors hover:border-signal hover:bg-signal hover:text-signal-foreground md:inline-flex"
           >
-            Resume
+            <span aria-hidden>[</span>
+            Contact
+            <span aria-hidden>]</span>
           </Link>
 
           <button
@@ -143,9 +191,13 @@ export function Navbar() {
             aria-expanded={isOpen}
             aria-controls="mobile-navigation"
             aria-label={isOpen ? 'Close menu' : 'Open menu'}
-            className="flex size-10 items-center justify-center text-foreground lg:hidden"
+            className="icon-btn lg:hidden"
           >
-            {isOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+            {isOpen ? (
+              <X className="size-[1.15rem]" />
+            ) : (
+              <Menu className="size-[1.15rem]" />
+            )}
           </button>
         </div>
       </div>
@@ -157,39 +209,51 @@ export function Navbar() {
       >
         <nav aria-label="Mobile" className="container-editorial py-6">
           <ul className="divide-y divide-border border-y border-border">
-            {[...siteConfig.navigation].map((item) => (
+            {siteConfig.navigation.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   onClick={() => setIsOpen(false)}
                   aria-current={isActive(item.href) ? 'true' : undefined}
                   className={cn(
-                    'flex items-center justify-between py-4 text-lg font-medium tracking-tight',
-                    isActive(item.href) ? 'text-foreground' : 'text-muted-foreground'
+                    'flex items-center justify-between py-4 font-mono text-[0.95rem] tracking-[0.14em] uppercase transition-colors',
+                    isActive(item.href) ? 'text-signal' : 'text-soft hover:text-foreground'
                   )}
                 >
-                  {item.label}
-                  <span className="font-mono text-[0.6rem] tracking-[0.18em] text-muted-foreground uppercase">
-                    {item.href === '/resume' ? 'CV' : 'View'}
+                  <span>
+                    <span className="mr-2 text-signal" aria-hidden>
+                      {'//'}
+                    </span>
+                    {item.label}
+                  </span>
+                  <span className="text-dim" aria-hidden>
+                    →
                   </span>
                 </Link>
               </li>
             ))}
           </ul>
 
-          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
-            {siteConfig.social.map((social) => (
-              <a
-                key={social.url}
-                href={social.url}
-                target={social.url.startsWith('mailto:') ? undefined : '_blank'}
-                rel={social.url.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
-                className="font-mono text-[0.68rem] tracking-[0.14em] text-muted-foreground uppercase transition-colors hover:text-foreground"
+          <div className="mt-6 flex flex-wrap items-center gap-2">
+            {iconLinks.map(({ label, href, icon: Icon, external }) => (
+              <Link
+                key={label}
+                href={href}
+                aria-label={label}
+                onClick={() => setIsOpen(false)}
+                {...(external
+                  ? { target: '_blank', rel: 'noopener noreferrer' }
+                  : {})}
+                className="icon-btn"
               >
-                {social.label} ↗
-              </a>
+                <Icon className="size-[1.15rem]" aria-hidden />
+              </Link>
             ))}
           </div>
+
+          <p className="mt-6 font-mono text-[0.6rem] tracking-[0.16em] text-dim uppercase">
+            {siteConfig.links.email.replace('mailto:', '')}
+          </p>
         </nav>
       </div>
     </header>

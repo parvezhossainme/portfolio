@@ -88,7 +88,7 @@ export const siteConfig: SiteConfig = {
   twitterHandle: '@parvezhossain',
 
   theme: {
-    default: 'light',
+    default: 'dark',
     allowSystem: false,
   },
 
@@ -175,7 +175,7 @@ export const siteConfig: SiteConfig = {
     type: 'website',
     twitterCard: 'summary_large_image',
     robots: 'index,follow',
-    themeColor: '#ffffff',
+    themeColor: '#0a0a0a',
   },
 };
 

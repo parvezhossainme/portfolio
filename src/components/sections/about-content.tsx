@@ -10,7 +10,7 @@ const facts = [
 export function AboutContent() {
   return (
     <div>
-      <div className="space-y-5 text-base leading-relaxed text-muted-foreground sm:text-[1.05rem]">
+      <div className="space-y-5 text-[0.95rem] leading-relaxed text-dim sm:text-base">
         <p>
           I recently completed a B.Sc. in Computer Science and Engineering at
           United International University, with a major in Data Science. My work
@@ -33,11 +33,11 @@ export function AboutContent() {
 
       <dl className="mt-10 grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2">
         {facts.map((fact) => (
-          <div key={fact.label} className="bg-background p-4 sm:p-5">
-            <dt className="font-mono text-[0.6rem] tracking-[0.18em] text-muted-foreground uppercase">
+          <div key={fact.label} className="bg-surface p-4 sm:p-5">
+            <dt className="font-mono text-[0.58rem] tracking-[0.18em] text-dim uppercase">
               {fact.label}
             </dt>
-            <dd className="mt-2 text-sm leading-snug font-medium text-foreground">
+            <dd className="mt-2 font-mono text-[0.78rem] leading-snug text-soft">
               {fact.value}
             </dd>
           </div>

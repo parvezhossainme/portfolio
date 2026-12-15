@@ -6,12 +6,12 @@ import { SectionHeading } from './section-heading';
 
 function ProjectLinks({ project }: { project: Project }) {
   return (
-    <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+    <div className="flex flex-wrap items-center gap-2">
       <a
         href={project.repo}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-1.5 border-b border-border pb-0.5 font-mono text-[0.62rem] tracking-[0.14em] text-foreground uppercase transition-colors hover:border-foreground"
+        className="inline-flex h-9 items-center gap-2 border border-border px-3 font-mono text-[0.58rem] tracking-[0.14em] text-foreground uppercase transition-colors hover:border-signal hover:bg-signal hover:text-signal-foreground"
       >
         Repository
         <ArrowUpRight className="size-3" aria-hidden />
@@ -21,7 +21,7 @@ function ProjectLinks({ project }: { project: Project }) {
           href={project.demo}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 border-b border-border pb-0.5 font-mono text-[0.62rem] tracking-[0.14em] text-foreground uppercase transition-colors hover:border-foreground"
+          className="inline-flex h-9 items-center gap-2 border border-border px-3 font-mono text-[0.58rem] tracking-[0.14em] text-foreground uppercase transition-colors hover:border-signal hover:bg-signal hover:text-signal-foreground"
         >
           Live
           <ArrowUpRight className="size-3" aria-hidden />
@@ -31,11 +31,15 @@ function ProjectLinks({ project }: { project: Project }) {
   );
 }
 
-function StackLine({ stack }: { stack: string[] }) {
+function StackChips({ stack }: { stack: string[] }) {
   return (
-    <p className="font-mono text-[0.6rem] leading-relaxed tracking-[0.1em] text-muted-foreground uppercase">
-      {stack.join(' · ')}
-    </p>
+    <div className="flex flex-wrap gap-1.5">
+      {stack.map((item) => (
+        <span key={item} className="terminal-chip">
+          {item}
+        </span>
+      ))}
+    </div>
   );
 }
 
@@ -44,131 +48,132 @@ export function SelectedProjects() {
 
   return (
     <section id="projects" className="border-t border-border">
-      <div className="container-editorial py-20 md:py-28">
+      <div className="container-editorial py-16 md:py-24">
         <SectionHeading
           index="05"
           label="Selected Work"
-          title="Projects across AI, data, and the web."
+          title="Projects."
           description="A small selection of original work — a computer-vision system, a green-AI benchmark, a bioinformatics study, and full-stack products that are live today."
         />
 
         {featured ? (
-          <article className="mt-12 border-t border-foreground pt-8">
-            <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
-              <div className="lg:col-span-3">
-                <span className="font-mono text-[0.65rem] tracking-[0.18em] text-muted-foreground">
-                  01
+          <article className="terminal-card mt-12 p-5 sm:p-7">
+            <div className="flex flex-wrap items-start justify-between gap-5">
+              <div>
+                <span className="font-mono text-[0.6rem] tracking-[0.18em] text-signal">
+                  [PROJ_001]
                 </span>
-                <p className="mt-3 max-w-[14rem] font-mono text-[0.6rem] leading-relaxed tracking-[0.14em] text-muted-foreground uppercase">
-                  {featured.context}
+                <h3 className="mt-3 font-display text-4xl leading-none font-bold tracking-[-0.03em] uppercase sm:text-5xl">
+                  {featured.title}
+                </h3>
+                <p className="mt-2 font-mono text-[0.62rem] tracking-[0.14em] text-amber uppercase">
+                  {featured.kicker}
                 </p>
               </div>
+              <ProjectLinks project={featured} />
+            </div>
 
-              <div className="lg:col-span-9">
-                <div className="flex flex-wrap items-start justify-between gap-5">
-                  <div>
-                    <h3 className="text-4xl leading-none font-semibold tracking-[-0.045em] sm:text-5xl lg:text-6xl">
-                      {featured.title}
-                    </h3>
-                    <p className="mt-3 font-mono text-[0.65rem] tracking-[0.16em] text-muted-foreground uppercase">
-                      {featured.kicker}
-                    </p>
-                  </div>
-                  <ProjectLinks project={featured} />
-                </div>
+            <p className="mt-3 font-mono text-[0.58rem] tracking-[0.14em] text-dim uppercase">
+              <span className="text-signal" aria-hidden>
+                {'//'}
+              </span>{' '}
+              {featured.context}
+            </p>
 
-                <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground">
-                  {featured.description}
-                </p>
+            <p className="mt-5 max-w-3xl text-[0.95rem] leading-relaxed text-dim">
+              {featured.description}
+            </p>
 
-                <div className="mt-8 grid gap-8 border-t border-border pt-6 sm:grid-cols-2">
-                  <div>
-                    <h4 className="font-mono text-[0.6rem] tracking-[0.18em] text-foreground uppercase">
-                      Implemented
-                    </h4>
-                    <ul className="mt-3 space-y-1.5">
-                      {featured.features.map((feature) => (
-                        <li
-                          key={feature}
-                          className="flex items-baseline gap-3 text-sm text-muted-foreground"
-                        >
-                          <span aria-hidden className="text-border">
-                            —
-                          </span>
-                          <span>{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {featured.explored && featured.explored.length > 0 ? (
-                    <div>
-                      <h4 className="font-mono text-[0.6rem] tracking-[0.18em] text-foreground uppercase">
-                        Explored, not implemented
-                      </h4>
-                      <ul className="mt-3 space-y-1.5">
-                        {featured.explored.map((item) => (
-                          <li
-                            key={item}
-                            className="flex items-baseline gap-3 text-sm leading-relaxed text-muted-foreground"
-                          >
-                            <span aria-hidden className="text-border">
-                              —
-                            </span>
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ) : null}
-                </div>
-
-                <div className="mt-6 border-t border-border pt-4">
-                  <StackLine stack={featured.stack} />
-                </div>
+            <div className="mt-7 grid gap-7 border-t border-border pt-6 sm:grid-cols-2">
+              <div>
+                <h4 className="flex items-center gap-2 font-mono text-[0.6rem] tracking-[0.18em] text-soft uppercase">
+                  <span className="text-signal" aria-hidden>
+                    +
+                  </span>
+                  Implemented
+                </h4>
+                <ul className="mt-3 space-y-1.5">
+                  {featured.features.map((feature) => (
+                    <li
+                      key={feature}
+                      className="flex items-baseline gap-3 text-sm text-soft"
+                    >
+                      <span aria-hidden className="text-signal">
+                        —
+                      </span>
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
+
+              {featured.explored && featured.explored.length > 0 ? (
+                <div>
+                  <h4 className="flex items-center gap-2 font-mono text-[0.6rem] tracking-[0.18em] text-dim uppercase">
+                    <span aria-hidden>~</span>
+                    Explored, not implemented
+                  </h4>
+                  <ul className="mt-3 space-y-1.5">
+                    {featured.explored.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-baseline gap-3 text-sm leading-relaxed text-dim"
+                      >
+                        <span aria-hidden className="text-border">
+                          —
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+            </div>
+
+            <div className="mt-6 border-t border-border pt-4">
+              <StackChips stack={featured.stack} />
             </div>
           </article>
         ) : null}
 
-        <div className="mt-12 border-t border-border">
+        <div className="mt-6 grid gap-5 md:grid-cols-2">
           {rest.map((project, index) => {
-            const number = String(index + 2).padStart(2, '0');
+            const number = String(index + 2).padStart(3, '0');
 
             return (
               <article
                 key={project.slug}
-                className="group grid gap-5 border-b border-border py-9 lg:grid-cols-12 lg:gap-8"
+                className="terminal-card flex flex-col p-5 sm:p-6"
               >
-                <div className="lg:col-span-1">
-                  <span className="font-mono text-[0.65rem] tracking-[0.18em] text-muted-foreground">
-                    {number}
+                <div className="flex items-center justify-between gap-4">
+                  <span className="font-mono text-[0.6rem] tracking-[0.18em] text-signal">
+                    [PROJ_{number}]
+                  </span>
+                  <span className="font-mono text-[0.58rem] tracking-[0.12em] text-dim uppercase">
+                    {project.context}
                   </span>
                 </div>
 
-                <div className="lg:col-span-6">
-                  <h3 className="text-2xl leading-tight font-semibold tracking-[-0.03em] text-foreground">
-                    {project.title}
-                  </h3>
-                  <p className="mt-1.5 font-mono text-[0.62rem] tracking-[0.14em] text-muted-foreground uppercase">
-                    {project.kicker}
-                  </p>
-                  <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground">
-                    {project.description}
-                  </p>
-                </div>
+                <h3 className="mt-4 font-display text-2xl leading-tight font-bold tracking-[-0.02em] uppercase">
+                  {project.title}
+                </h3>
+                <p className="mt-1.5 font-mono text-[0.6rem] tracking-[0.14em] text-amber uppercase">
+                  {project.kicker}
+                </p>
+                <p className="mt-4 text-sm leading-relaxed text-dim">
+                  {project.description}
+                </p>
 
-                <div className="lg:col-span-3">
-                  <h4 className="font-mono text-[0.58rem] tracking-[0.16em] text-foreground uppercase">
+                <div className="mt-auto pt-6">
+                  <p className="font-mono text-[0.56rem] tracking-[0.18em] text-dim uppercase">
                     Stack
-                  </h4>
+                  </p>
                   <div className="mt-2">
-                    <StackLine stack={project.stack} />
+                    <StackChips stack={project.stack} />
                   </div>
-                </div>
-
-                <div className="flex items-start lg:col-span-2 lg:justify-end">
-                  <ProjectLinks project={project} />
+                  <div className="mt-4">
+                    <ProjectLinks project={project} />
+                  </div>
                 </div>
               </article>
             );
@@ -176,7 +181,7 @@ export function SelectedProjects() {
         </div>
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-          <p className="max-w-xl text-xs leading-relaxed text-muted-foreground">
+          <p className="max-w-xl text-xs leading-relaxed text-dim">
             Descriptions are based on the public repositories. UniCanteen and the
             FastAPI boilerplate are intentionally excluded.
           </p>
@@ -184,8 +189,11 @@ export function SelectedProjects() {
             href={siteConfig.links.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 border-b border-foreground pb-0.5 font-mono text-[0.62rem] tracking-[0.14em] uppercase transition-opacity hover:opacity-60"
+            className="inline-flex items-center gap-2 font-mono text-[0.6rem] tracking-[0.14em] text-soft uppercase transition-colors hover:text-signal"
           >
+            <span aria-hidden className="text-signal">
+              &gt;
+            </span>
             More on GitHub
             <ArrowUpRight className="size-3" aria-hidden />
           </a>

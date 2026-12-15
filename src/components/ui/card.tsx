@@ -4,13 +4,14 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const cardVariants = cva(
-  "relative flex flex-col gap-6 border text-card-foreground transition-colors duration-200",
+  "relative flex flex-col gap-6 rounded-none border text-card-foreground transition-[border-color,box-shadow] duration-200",
   {
     variants: {
       variant: {
-        default: "border-border bg-card hover:border-foreground/40",
-        terminal: "border-border bg-card",
-        holographic: "border-foreground/20 bg-card",
+        default:
+          "border-border bg-surface hover:border-signal hover:shadow-[6px_6px_0_rgba(255,61,0,0.45)]",
+        terminal: "border-border bg-surface",
+        holographic: "border-foreground/20 bg-surface",
       },
     },
     defaultVariants: {

@@ -178,8 +178,8 @@ export function PostsGrid() {
               aria-pressed={selectedTag === null}
               className={`border px-3 py-1.5 font-mono text-[0.6rem] tracking-[0.12em] uppercase transition-colors ${
                 selectedTag === null
-                  ? 'border-foreground bg-foreground text-background'
-                  : 'border-border text-muted-foreground hover:border-foreground hover:text-foreground'
+                  ? 'border-signal bg-signal text-signal-foreground'
+                  : 'border-border text-foreground hover:border-signal hover:bg-signal hover:text-signal-foreground'
               }`}
             >
               All
@@ -195,8 +195,8 @@ export function PostsGrid() {
                 aria-pressed={selectedTag === tag}
                 className={`border px-3 py-1.5 font-mono text-[0.6rem] tracking-[0.12em] uppercase transition-colors ${
                   selectedTag === tag
-                    ? 'border-foreground bg-foreground text-background'
-                    : 'border-border text-muted-foreground hover:border-foreground hover:text-foreground'
+                    ? 'border-signal bg-signal text-signal-foreground'
+                    : 'border-border text-foreground hover:border-signal hover:bg-signal hover:text-signal-foreground'
                 }`}
               >
                 {tag}

@@ -58,6 +58,7 @@ function PaginationLink({
           variant: isActive ? "outline" : "ghost",
           size,
         }),
+        isActive && "border-signal bg-signal font-bold text-signal-foreground",
         className
       )}
       {...props}

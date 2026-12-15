@@ -59,7 +59,8 @@
 @media print {
   .cyber-grid,
   .cyber-grid-fade,
-  .no-print {
+  .no-print,
+  .grid-overlay {
     display: none !important;
   }
 
@@ -68,10 +69,11 @@
     display: none !important;
   }
 
-  :root,
-  .dark {
+  html:root:root {
+    color-scheme: light;
     --background: #ffffff;
     --foreground: #111111;
+    --surface: #ffffff;
     --card: #ffffff;
     --card-foreground: #111111;
     --popover: #ffffff;
@@ -85,6 +87,12 @@
     --accent: #f2f2f2;
     --accent-foreground: #111111;
     --border: #bbbbbb;
+    --signal: #111111;
+    --signal-foreground: #ffffff;
+    --amber: #444444;
+    --soft: #222222;
+    --dim: #555555;
+    --grid-line: transparent;
     --neon: #111111;
     --neon-secondary: #111111;
     --neon-tertiary: #111111;

@@ -4,24 +4,16 @@ import * as React from 'react';
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
 
-import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 interface ThemeToggleProps {
-  variant?: 'default' | 'ghost' | 'outline';
-  size?: 'default' | 'sm' | 'lg' | 'icon';
   className?: string;
   showLabel?: boolean;
 }
 
 const emptySubscribe = () => () => {};
 
-export function ThemeToggle({
-  variant = 'ghost',
-  size = 'icon',
-  className,
-  showLabel = false
-}: ThemeToggleProps) {
+export function ThemeToggle({ className, showLabel = false }: ThemeToggleProps) {
   const { resolvedTheme, setTheme } = useTheme();
   const mounted = React.useSyncExternalStore(
     emptySubscribe,
@@ -33,29 +25,27 @@ export function ThemeToggle({
 
   if (!mounted) {
     return (
-      <Button
-        variant={variant}
-        size={size}
-        className={cn('text-muted-foreground', className)}
+      <button
+        type="button"
+        className={cn('icon-btn', className)}
         disabled
         aria-label="Toggle theme"
       >
-        <Sun className="size-4" />
-        {showLabel && <span>Theme</span>}
-      </Button>
+        <Sun className="size-[1.15rem]" aria-hidden />
+        {showLabel && <span className="ml-2">Theme</span>}
+      </button>
     );
   }
 
   return (
-    <Button
-      variant={variant}
-      size={size}
+    <button
+      type="button"
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
-      className={cn('text-muted-foreground hover:text-foreground', className)}
+      className={cn('icon-btn', className)}
       aria-label={`Switch to ${isDark ? 'light' : 'dark'} theme`}
     >
-      {isDark ? <Moon className="size-4" /> : <Sun className="size-4" />}
-      {showLabel && <span>{isDark ? 'Dark' : 'Light'}</span>}
-    </Button>
+      {isDark ? <Moon className="size-[1.15rem]" aria-hidden /> : <Sun className="size-[1.15rem]" aria-hidden />}
+      {showLabel && <span className="ml-2">{isDark ? 'Dark' : 'Light'}</span>}
+    </button>
   );
 }

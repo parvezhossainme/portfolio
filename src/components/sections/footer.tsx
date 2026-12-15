@@ -1,5 +1,12 @@
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Github,
+  Globe,
+  Linkedin,
+  Mail,
+  type LucideIcon,
+} from 'lucide-react';
 
 import { siteConfig } from '@/config/site.config';
 
@@ -28,6 +35,13 @@ const legal = [
   { label: 'RSS', href: '/rss.xml' },
 ];
 
+const socialIcons: Record<string, LucideIcon> = {
+  github: Github,
+  linkedin: Linkedin,
+  globe: Globe,
+  mail: Mail,
+};
+
 function FooterColumn({
   title,
   links,
@@ -37,7 +51,10 @@ function FooterColumn({
 }) {
   return (
     <div>
-      <h2 className="font-mono text-[0.62rem] tracking-[0.2em] text-muted-foreground uppercase">
+      <h2 className="flex items-center gap-2 font-mono text-[0.58rem] tracking-[0.2em] text-dim uppercase">
+        <span aria-hidden className="text-signal">
+          {'//'}
+        </span>
         {title}
       </h2>
       <ul className="mt-4 space-y-2.5">
@@ -48,7 +65,7 @@ function FooterColumn({
               {...(link.external
                 ? { target: '_blank', rel: 'noopener noreferrer' }
                 : {})}
-              className="inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
+              className="inline-flex items-center gap-1 font-mono text-[0.72rem] text-soft transition-colors hover:text-signal"
             >
               {link.label}
               {link.external ? <ArrowUpRight className="size-3" aria-hidden /> : null}
@@ -68,24 +85,51 @@ export function FooterSection() {
       <div className="container-editorial py-14 md:py-16">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <Link href="/" className="inline-flex items-center gap-3">
-              <span className="flex size-9 items-center justify-center bg-foreground font-mono text-[0.7rem] font-semibold tracking-[0.08em] text-background">
-                PH
+            <Link
+              href="/"
+              className="group inline-flex items-center font-mono text-[0.95rem] tracking-[0.08em]"
+            >
+              <span className="mr-1.5 text-signal" aria-hidden>
+                &gt;
               </span>
-              <span className="text-base font-semibold tracking-tight">
-                {siteConfig.author}
+              <span className="text-foreground transition-colors group-hover:text-signal">
+                parvezhossainme
+              </span>
+              <span className="hero-cursor ml-0.5" aria-hidden>
+                _
               </span>
             </Link>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-dim">
               Computer Science graduate working across data science, AI/ML, computer
               vision, and full-stack development.
             </p>
             <a
               href={siteConfig.links.email}
-              className="mt-6 inline-block border-b border-foreground pb-0.5 font-mono text-sm tracking-wide text-foreground transition-opacity hover:opacity-60"
+              className="mt-5 inline-block font-mono text-[0.78rem] tracking-wide text-signal underline decoration-signal/30 underline-offset-4 transition-colors hover:decoration-signal"
             >
               parvezhossainme@gmail.com
             </a>
+
+            <div className="mt-6 flex flex-wrap items-center gap-2">
+              {siteConfig.social.map((social) => {
+                const Icon = socialIcons[social.icon ?? 'globe'] ?? Globe;
+                const external = !social.url.startsWith('mailto:');
+
+                return (
+                  <a
+                    key={social.url}
+                    href={social.url}
+                    aria-label={social.label}
+                    {...(external
+                      ? { target: '_blank', rel: 'noopener noreferrer' }
+                      : {})}
+                    className="icon-btn"
+                  >
+                    <Icon className="size-4" aria-hidden />
+                  </a>
+                );
+              })}
+            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-7">
@@ -104,16 +148,16 @@ export function FooterSection() {
         </div>
 
         <div className="mt-14 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-mono text-[0.62rem] tracking-[0.1em] text-muted-foreground uppercase">
+          <p className="font-mono text-[0.6rem] tracking-[0.1em] text-dim uppercase">
             © {year} {siteConfig.author}. All rights reserved.
           </p>
           <div className="flex items-center gap-5">
-            <p className="font-mono text-[0.62rem] tracking-[0.1em] text-muted-foreground uppercase">
+            <p className="font-mono text-[0.6rem] tracking-[0.1em] text-dim uppercase">
               Next.js · Tailwind CSS
             </p>
             <a
               href="#top"
-              className="font-mono text-[0.62rem] tracking-[0.1em] text-foreground uppercase transition-opacity hover:opacity-60"
+              className="font-mono text-[0.6rem] tracking-[0.1em] text-soft uppercase transition-colors hover:text-signal"
             >
               Back to top ↑
             </a>

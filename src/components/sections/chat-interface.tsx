@@ -111,10 +111,12 @@ export function ChatInterface() {
 
   return (
     <div className="space-y-6">
-      <div className="border border-border">
+      <div className="border border-border bg-surface">
         <div className="flex items-center gap-2 border-b border-border px-5 py-4">
-          <MessageCircle className="size-4" aria-hidden />
-          <h2 className="text-sm font-semibold tracking-tight">Conversation</h2>
+          <MessageCircle className="size-4 text-signal" aria-hidden />
+          <h2 className="font-mono text-[0.65rem] tracking-[0.18em] uppercase">
+            Conversation
+          </h2>
         </div>
 
         <div className="p-5">
@@ -156,8 +158,8 @@ export function ChatInterface() {
                         <div
                           className={
                             isMe
-                              ? 'bg-foreground px-4 py-3 text-background'
-                              : 'border border-border bg-muted px-4 py-3 text-foreground'
+                              ? 'bg-signal px-4 py-3 text-signal-foreground'
+                              : 'border border-border bg-muted px-4 py-3 text-soft'
                           }
                         >
                           <div className="mb-1 flex items-center gap-2 font-mono text-[0.55rem] tracking-[0.1em] uppercase opacity-70">
@@ -210,11 +212,11 @@ export function ChatInterface() {
         </div>
       </div>
 
-      <div className="border border-border p-6">
-        <h2 className="text-base font-semibold tracking-tight">
+      <div className="border border-border bg-surface p-6">
+        <h2 className="font-display text-base font-bold tracking-tight uppercase">
           Prefer email instead?
         </h2>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <p className="mt-1 text-sm text-dim">
           Reach me directly for formal inquiries, roles, or collaborations.
         </p>
         <Button asChild variant="outline" size="sm" className="mt-4">

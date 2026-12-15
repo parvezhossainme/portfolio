@@ -193,8 +193,8 @@ export function ProjectsGrid() {
             aria-pressed={selectedTopic === null}
             className={`border px-3 py-1.5 font-mono text-[0.6rem] tracking-[0.12em] uppercase transition-colors ${
               selectedTopic === null
-                ? 'border-foreground bg-foreground text-background'
-                : 'border-border text-muted-foreground hover:border-foreground hover:text-foreground'
+                ? 'border-signal bg-signal text-signal-foreground'
+                : 'border-border text-foreground hover:border-signal hover:bg-signal hover:text-signal-foreground'
             }`}
           >
             All
@@ -210,8 +210,8 @@ export function ProjectsGrid() {
               aria-pressed={selectedTopic === topic}
               className={`border px-3 py-1.5 font-mono text-[0.6rem] tracking-[0.12em] uppercase transition-colors ${
                 selectedTopic === topic
-                  ? 'border-foreground bg-foreground text-background'
-                  : 'border-border text-muted-foreground hover:border-foreground hover:text-foreground'
+                  ? 'border-signal bg-signal text-signal-foreground'
+                  : 'border-border text-foreground hover:border-signal hover:bg-signal hover:text-signal-foreground'
               }`}
             >
               {topic}
@@ -290,7 +290,7 @@ export function ProjectsGrid() {
               <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[0.58rem] tracking-[0.1em] text-muted-foreground uppercase">
                 {project.language ? (
                   <span className="flex items-center gap-1.5">
-                    <span className="size-1.5 bg-foreground/60" aria-hidden />
+                    <span className="size-1.5 bg-signal" aria-hidden />
                     {project.language}
                   </span>
                 ) : null}

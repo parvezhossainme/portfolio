@@ -107,9 +107,11 @@ export function ContactForm() {
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <Button type="submit" variant="glitch" disabled={sending}>
+          <span aria-hidden>[</span>
           {sending ? 'Sending…' : 'Send message'}
+          <span aria-hidden>]</span>
         </Button>
-        <p className="font-mono text-[0.6rem] tracking-[0.12em] text-muted-foreground uppercase">
+        <p className="font-mono text-[0.6rem] tracking-[0.12em] text-dim uppercase">
           Usually replies within 1–3 days
         </p>
       </div>
@@ -120,9 +122,9 @@ export function ContactForm() {
         className={
           message
             ? status === 'error'
-              ? 'min-h-5 border-l-2 border-foreground pl-3 text-sm text-foreground'
-              : 'min-h-5 border-l-2 border-border pl-3 text-sm text-muted-foreground'
-            : 'min-h-5 text-sm text-muted-foreground'
+              ? 'min-h-5 border-l-2 border-signal pl-3 text-sm text-signal'
+              : 'min-h-5 border-l-2 border-amber pl-3 text-sm text-soft'
+            : 'min-h-5 text-sm text-dim'
         }
       >
         {message}

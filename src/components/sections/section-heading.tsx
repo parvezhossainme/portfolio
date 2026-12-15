@@ -16,19 +16,22 @@ export function SectionHeading({
   className,
 }: SectionHeadingProps) {
   return (
-    <div className={cn('grid gap-6 lg:grid-cols-12 lg:gap-10', className)}>
-      <div className="lg:col-span-6">
-        <p className="eyebrow">
-          <span className="text-foreground">{index}</span>
-          <span className="mx-2 text-border">/</span>
-          {label}
-        </p>
-        <h2 className="mt-5 max-w-xl text-3xl leading-[1.1] font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-          {title}
-        </h2>
-      </div>
+    <div className={cn('relative', className)}>
+      <span className="ghost-number" aria-hidden>
+        {index}
+      </span>
+
+      <p className="relative font-mono text-xs leading-none tracking-[0.2em] text-signal uppercase">
+        <span aria-hidden>{'//'}</span> SECTION_{index}
+        <span className="sr-only"> — {label}</span>
+      </p>
+
+      <h2 className="terminal-title relative mt-5 max-w-4xl text-foreground">
+        {title}
+      </h2>
+
       {description ? (
-        <p className="max-w-xl text-base leading-relaxed text-muted-foreground lg:col-span-5 lg:col-start-8 lg:pt-1">
+        <p className="relative mt-6 max-w-2xl border-l border-border pl-4 font-mono text-sm leading-relaxed text-dim sm:text-[0.95rem]">
           {description}
         </p>
       ) : null}

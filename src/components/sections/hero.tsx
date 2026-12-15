@@ -1,114 +1,147 @@
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, FileText, Github, Linkedin } from 'lucide-react';
 
-import { Button } from '@/components/ui/button';
 import { availability } from '@/config/content.config';
 import { siteConfig } from '@/config/site.config';
 
 const focus = ['AI & Machine Learning', 'Data Science', 'Full-Stack Development'];
 
 const meta = [
-  { label: 'Based in', value: availability.location },
-  { label: 'Status', value: availability.status },
+  { label: 'Location', value: availability.location },
+  { label: 'Status', value: availability.status, accent: true },
   { label: 'Focus', value: focus.join(' · ') },
+  { label: 'Response', value: availability.responseTime },
 ];
+
+const quickLinks = [
+  { label: 'GitHub', href: siteConfig.links.github, icon: Github, external: true },
+  { label: 'LinkedIn', href: siteConfig.links.linkedin, icon: Linkedin, external: true },
+  { label: 'Resume', href: '/resume', icon: FileText, external: false },
+];
+
+function AnimatedWord({ text }: { text: string }) {
+  return (
+    <span className="whitespace-nowrap">
+      <span className="sr-only">{text}</span>
+      <span className="inline-flex items-baseline">
+        <span
+          aria-hidden="true"
+          className="type-word"
+          style={{
+            width: `calc(${text.length}ch - ${text.length * 0.05}em)`,
+            animationTimingFunction: `steps(${text.length}, end)`,
+          }}
+        >
+          {text}
+        </span>
+        <span className="hero-cursor" aria-hidden>
+          _
+        </span>
+      </span>
+    </span>
+  );
+}
 
 export function HeroSection() {
   return (
     <section className="border-b border-border" aria-labelledby="hero-title">
-      <div className="container-editorial">
-        <div className="grid min-h-[calc(100svh-4rem)] items-center gap-12 py-16 md:py-20 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-8">
-            <p className="eyebrow reveal">
-              <span className="text-foreground">01</span>
-              <span className="mx-2 text-border">/</span>
-              Introduction
+      <div className="container-editorial flex min-h-[calc(100svh-4.5rem)] flex-col md:min-h-[calc(100svh-5rem)]">
+        <div className="flex flex-1 flex-col justify-center py-14 md:py-16">
+          <p className="reveal font-mono text-xs tracking-[0.2em] text-signal uppercase">
+            <span aria-hidden>{'//'}</span> SECTION_01
+          </p>
+
+          <h1
+            id="hero-title"
+            className="reveal reveal-delay-1 mt-7 font-display text-[clamp(56px,12vw,160px)] leading-none font-bold tracking-[-0.05em] text-foreground uppercase"
+          >
+            <span className="block">Hi all,</span>
+            <span className="block">
+              I&apos;m <AnimatedWord text="Parvez" />
+            </span>
+          </h1>
+
+          <div className="reveal reveal-delay-2 mt-9 border-l-2 border-signal pl-4 sm:pl-5">
+            <p className="max-w-xl font-mono text-[0.72rem] leading-relaxed tracking-[0.14em] text-soft uppercase sm:text-[0.8rem]">
+              Computer Science &amp; Engineering Graduate
+              <span className="mx-2 text-signal" aria-hidden>
+                /
+              </span>
+              Data Science
             </p>
+            <p className="mt-2 max-w-xl font-mono text-[0.64rem] leading-relaxed tracking-[0.12em] text-dim uppercase sm:text-[0.7rem]">
+              Artificial Intelligence · Machine Learning · Full-Stack Development
+            </p>
+          </div>
 
-            <h1
-              id="hero-title"
-              className="reveal reveal-delay-1 mt-8 text-[clamp(3.3rem,9.2vw,8.6rem)] leading-[0.86] font-semibold tracking-[-0.06em] uppercase"
-            >
-              MD Parvez
-              <span className="mt-1 block text-muted-foreground">Hossain</span>
-            </h1>
+          <p className="reveal reveal-delay-2 mt-7 max-w-2xl text-[0.95rem] leading-relaxed text-dim sm:text-base">
+            Computer Science and Engineering graduate specialising in Data
+            Science, with an interest in building intelligent software and
+            practical web applications. I work across full-stack development,
+            artificial intelligence, machine learning, and computer vision.
+          </p>
 
-            <div className="reveal reveal-delay-2 mt-9 max-w-2xl">
-              <p className="font-mono text-[0.72rem] leading-relaxed tracking-[0.16em] text-foreground uppercase sm:text-[0.78rem]">
-                Computer Science & Engineering Graduate
-                <span className="mx-2 text-border">/</span>
-                Data Science
-              </p>
-              <p className="mt-2 font-mono text-[0.68rem] leading-relaxed tracking-[0.14em] text-muted-foreground uppercase sm:text-[0.72rem]">
-                Artificial Intelligence · Machine Learning · Full-Stack Development
-              </p>
-
-              <p className="mt-7 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-                Computer Science and Engineering graduate specialising in Data
-                Science, with an interest in building intelligent software and
-                practical web applications. I work across full-stack development,
-                artificial intelligence, machine learning, and computer vision.
-              </p>
+          <div className="reveal reveal-delay-3 mt-9 flex flex-col gap-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Link
+                href="/#projects"
+                className="inline-flex h-12 items-center justify-center gap-2 border border-border bg-transparent px-6 font-mono text-[0.8rem] tracking-[0.16em] text-foreground uppercase transition-colors hover:border-signal hover:bg-signal hover:text-signal-foreground"
+              >
+                <span aria-hidden>[</span>
+                View Projects
+                <span aria-hidden>]</span>
+              </Link>
+              <Link
+                href="/#contact"
+                className="inline-flex h-12 items-center justify-center gap-2 border border-border px-6 font-mono text-[0.8rem] tracking-[0.16em] text-foreground uppercase transition-colors hover:border-signal hover:bg-signal hover:text-signal-foreground"
+              >
+                <span aria-hidden>[</span>
+                Get in Touch
+                <span aria-hidden>]</span>
+              </Link>
             </div>
 
-            <div className="reveal reveal-delay-3 mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Button asChild size="lg" variant="glitch">
-                <Link href="/#projects">
-                  View Projects
-                  <ArrowRight className="size-4" />
-                </Link>
-              </Button>
-              <Button asChild size="lg" variant="outline">
-                <Link href="/#contact">
-                  Get in Touch
-                  <ArrowRight className="size-4" />
-                </Link>
-              </Button>
-            </div>
+            <span aria-hidden className="h-px w-full bg-border sm:h-9 sm:w-px" />
 
-            <div className="reveal reveal-delay-3 mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-              {[
-                { label: 'GitHub', href: siteConfig.links.github, external: true },
-                { label: 'LinkedIn', href: siteConfig.links.linkedin, external: true },
-                { label: 'Resume', href: '/resume', external: false },
-              ].map((link) => (
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+              {quickLinks.map(({ label, href, icon: Icon, external }) => (
                 <Link
-                  key={link.label}
-                  href={link.href}
-                  {...(link.external
+                  key={label}
+                  href={href}
+                  {...(external
                     ? { target: '_blank', rel: 'noopener noreferrer' }
                     : {})}
-                  className="group inline-flex items-center gap-1.5 border-b border-border pb-1 font-mono text-[0.65rem] tracking-[0.16em] text-muted-foreground uppercase transition-colors hover:border-foreground hover:text-foreground"
+                  className="inline-flex items-center gap-2 font-mono text-[0.7rem] tracking-[0.14em] text-foreground uppercase transition-colors hover:text-signal"
                 >
-                  {link.label}
-                  <ArrowUpRight className="size-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  <Icon className="size-3.5 text-signal" aria-hidden />
+                  {label}
+                  {external ? (
+                    <ArrowUpRight className="size-3 text-signal" aria-hidden />
+                  ) : null}
                 </Link>
               ))}
             </div>
           </div>
-
-          <aside className="lg:col-span-4 lg:col-start-9">
-            <dl className="border-t border-border">
-              {meta.map((item) => (
-                <div
-                  key={item.label}
-                  className="grid grid-cols-[6.5rem_1fr] gap-4 border-b border-border py-4"
-                >
-                  <dt className="font-mono text-[0.6rem] tracking-[0.18em] text-muted-foreground uppercase">
-                    {item.label}
-                  </dt>
-                  <dd className="text-sm leading-relaxed text-foreground">
-                    {item.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-
-            <p className="mt-5 font-mono text-[0.6rem] leading-relaxed tracking-[0.14em] text-muted-foreground uppercase">
-              {availability.responseTime}
-            </p>
-          </aside>
         </div>
+
+        <dl className="grid grid-cols-2 gap-px border-t border-border bg-border sm:grid-cols-4">
+          {meta.map((item) => (
+            <div key={item.label} className="bg-background px-4 py-4 sm:px-5 sm:py-5">
+              <dt className="font-mono text-[0.56rem] tracking-[0.2em] text-dim uppercase">
+                {item.label}
+              </dt>
+              <dd
+                className={
+                  item.accent
+                    ? 'mt-2 font-mono text-[0.72rem] leading-relaxed text-amber'
+                    : 'mt-2 font-mono text-[0.72rem] leading-relaxed text-soft'
+                }
+              >
+                {item.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

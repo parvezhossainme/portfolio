@@ -202,14 +202,14 @@ export function CommandPalette() {
     <DialogPrimitive.Root open={open} onOpenChange={setOpen}>
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay className="fixed inset-0 z-[120] bg-black/60 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
-        <DialogPrimitive.Content className="fixed top-[15%] left-1/2 z-[121] w-[92vw] max-w-lg -translate-x-1/2 overflow-hidden border border-border bg-background text-foreground shadow-2xl data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95">
+        <DialogPrimitive.Content className="fixed top-[15%] left-1/2 z-[121] w-[92vw] max-w-lg -translate-x-1/2 overflow-hidden border border-border bg-surface text-foreground shadow-2xl data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95">
           <DialogPrimitive.Title className="sr-only">Command palette</DialogPrimitive.Title>
           <DialogPrimitive.Description className="sr-only">
             Search pages, tools and actions
           </DialogPrimitive.Description>
 
           <div className="flex items-center gap-2 border-b border-border px-4 py-3">
-            <span className="font-mono text-sm text-muted-foreground">&gt;</span>
+            <span className="font-mono text-sm text-signal">&gt;</span>
             <input
               autoFocus
               value={query}
@@ -220,9 +220,9 @@ export function CommandPalette() {
               onKeyDown={onKeyDown}
               placeholder="Search pages, tools, actions…"
               aria-label="Search commands"
-              className="w-full bg-transparent font-mono text-sm text-foreground outline-none placeholder:text-muted-foreground"
+              className="w-full bg-transparent font-mono text-sm text-foreground outline-none placeholder:text-dim"
             />
-            <Search className="size-4 shrink-0 text-muted-foreground" />
+            <Search className="size-4 shrink-0 text-dim" />
           </div>
 
           <div className="max-h-[52vh] overflow-y-auto p-2">
@@ -233,7 +233,10 @@ export function CommandPalette() {
             ) : (
               grouped.map(([group, items]) => (
                 <div key={group} className="mb-1">
-                  <p className="px-3 py-1.5 font-mono text-[0.58rem] tracking-[0.18em] text-muted-foreground uppercase">
+                  <p className="px-3 py-1.5 font-mono text-[0.58rem] tracking-[0.18em] text-dim uppercase">
+                    <span className="text-signal" aria-hidden>
+                      {'//'}
+                    </span>{' '}
                     {group}
                   </p>
                   {items.map((item) => {
@@ -248,13 +251,18 @@ export function CommandPalette() {
                         onMouseEnter={() => setActive(index)}
                         onClick={() => run(item)}
                         className={cn(
-                          "flex w-full items-center gap-3 px-3 py-2 text-left text-sm transition-colors",
+                          "flex w-full items-center gap-3 px-3 py-2 text-left font-mono text-sm transition-colors",
                           isActive
-                            ? "bg-muted text-foreground"
-                            : "text-foreground hover:bg-muted/60"
+                            ? "bg-signal text-signal-foreground"
+                            : "text-soft hover:bg-muted hover:text-foreground"
                         )}
                       >
-                        <Icon className="size-4 shrink-0 text-muted-foreground" />
+                        <Icon
+                          className={cn(
+                            "size-4 shrink-0",
+                            isActive ? "text-signal-foreground" : "text-dim"
+                          )}
+                        />
                         <span className="flex-1 truncate">{item.label}</span>
                         {isActive ? <ArrowRight className="size-3.5 shrink-0" /> : null}
                       </button>

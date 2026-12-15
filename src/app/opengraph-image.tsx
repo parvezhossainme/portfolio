@@ -16,38 +16,41 @@ export default function OpengraphImage() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          background: '#ffffff',
-          color: '#0a0a0a',
+          background: '#0a0a0a',
+          color: '#f0f0f0',
           padding: '64px',
-          border: '1px solid #e4e4e4',
+          border: '1px solid #2a2a2a',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
           <div
             style={{
               display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              width: 56,
-              height: 56,
-              background: '#0a0a0a',
-              color: '#ffffff',
-              fontSize: 20,
-              fontWeight: 600,
-              letterSpacing: 1,
+              fontSize: 22,
+              fontWeight: 700,
+              color: '#ff3d00',
             }}
           >
-            PH
+            &gt;
+          </div>
+          <div
+            style={{
+              display: 'flex',
+              fontSize: 18,
+              letterSpacing: 2,
+              color: '#bbbbbb',
+            }}
+          >
+            parvezhossainme
           </div>
           <div
             style={{
               display: 'flex',
               fontSize: 16,
-              letterSpacing: 6,
-              color: '#6b6b6b',
+              color: '#ff3d00',
             }}
           >
-            PARVEZHOSSAINME.COM
+            _
           </div>
         </div>
 
@@ -56,8 +59,8 @@ export default function OpengraphImage() {
             style={{
               display: 'flex',
               fontSize: 88,
-              fontWeight: 600,
-              letterSpacing: -5,
+              fontWeight: 700,
+              letterSpacing: -3,
               lineHeight: 0.92,
             }}
           >
@@ -66,21 +69,30 @@ export default function OpengraphImage() {
           <div
             style={{
               display: 'flex',
+              alignItems: 'flex-end',
               fontSize: 88,
-              fontWeight: 600,
-              letterSpacing: -5,
+              fontWeight: 700,
+              letterSpacing: -3,
               lineHeight: 0.92,
-              color: '#9a9a9a',
             }}
           >
             HOSSAIN
+            <span
+              style={{
+                display: 'flex',
+                marginLeft: 6,
+                color: '#ff3d00',
+              }}
+            >
+              _
+            </span>
           </div>
           <div
             style={{
               display: 'flex',
-              marginTop: 28,
-              fontSize: 24,
-              color: '#3d3d3d',
+              marginTop: 30,
+              fontSize: 23,
+              color: '#bbbbbb',
             }}
           >
             Computer Science · Data Science · AI/ML · Full-Stack
@@ -92,14 +104,17 @@ export default function OpengraphImage() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            borderTop: '1px solid #e4e4e4',
+            borderTop: '1px solid #2a2a2a',
             paddingTop: 20,
-            fontSize: 18,
-            color: '#6b6b6b',
+            fontSize: 17,
+            color: '#8c8c8c',
           }}
         >
-          <span>Computer Science &amp; Engineering Graduate</span>
-          <span>Portfolio / Resume</span>
+          <span>
+            <span style={{ color: '#ff3d00' }}>{'//'}</span> Computer Science &amp;
+            Engineering Graduate
+          </span>
+          <span>parvezhossainme.com</span>
         </div>
       </div>
     ),

@@ -18,19 +18,20 @@ export default function Error({
 
   return (
     <div className="container-editorial flex min-h-[70vh] flex-col justify-center py-24">
-      <p className="eyebrow">
-        <span className="text-foreground">Error</span>
-        <span className="mx-2 text-border">/</span>
-        Runtime
+      <p className="flex items-center gap-2 font-mono text-[0.62rem] tracking-[0.2em] uppercase">
+        <span className="text-signal" aria-hidden>
+          {'//'}
+        </span>
+        <span className="text-soft">Runtime error</span>
       </p>
-      <h1 className="mt-6 text-5xl leading-none font-semibold tracking-[-0.05em] sm:text-6xl">
-        Something went wrong.
+      <h1 className="mt-6 font-display text-5xl leading-none font-bold tracking-[-0.04em] uppercase sm:text-6xl">
+        Something went wrong<span className="text-signal">.</span>
       </h1>
-      <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground">
+      <p className="mt-5 max-w-md text-base leading-relaxed text-dim">
         This view could not be rendered. You can retry the request or return home.
       </p>
       {error.digest ? (
-        <p className="mt-3 font-mono text-[0.62rem] tracking-[0.1em] text-muted-foreground uppercase">
+        <p className="mt-3 font-mono text-[0.62rem] tracking-[0.1em] text-dim uppercase">
           Digest: {error.digest}
         </p>
       ) : null}

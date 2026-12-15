@@ -1,7 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
 
-import { Badge } from '@/components/ui/badge';
-
 type MetaItem = {
   icon: LucideIcon;
   label: string;
@@ -26,16 +24,19 @@ export function PageHeader({
 }: PageHeaderProps) {
   return (
     <header className="border-b border-border pb-10">
-      <Badge variant="outline" className="gap-2">
-        <BadgeIcon className="size-3" aria-hidden />
-        {badge}
-      </Badge>
+      <p className="flex items-center gap-2 font-mono text-[0.6rem] tracking-[0.2em] uppercase">
+        <BadgeIcon className="size-3.5 text-signal" aria-hidden />
+        <span className="text-signal" aria-hidden>
+          {'//'}
+        </span>
+        <span className="text-soft">{badge}</span>
+      </p>
 
-      <h1 className="mt-6 max-w-4xl text-4xl leading-[0.98] font-semibold tracking-[-0.045em] sm:text-5xl lg:text-6xl">
-        {title} <span className="text-muted-foreground">{accent}</span>
+      <h1 className="mt-6 max-w-4xl font-display text-[clamp(2.6rem,7vw,5rem)] leading-[0.92] font-bold tracking-[-0.04em] uppercase">
+        {title} <span className="text-signal">{accent}</span>
       </h1>
 
-      <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+      <p className="mt-5 max-w-2xl border-l border-border pl-4 font-mono text-sm leading-relaxed text-dim sm:text-[0.95rem]">
         {subtitle}
       </p>
 
@@ -44,9 +45,9 @@ export function PageHeader({
           {meta.map(({ icon: Icon, label }) => (
             <span
               key={label}
-              className="inline-flex items-center gap-2 font-mono text-[0.62rem] tracking-[0.14em] text-muted-foreground uppercase"
+              className="inline-flex items-center gap-2 font-mono text-[0.6rem] tracking-[0.14em] text-dim uppercase"
             >
-              <Icon className="size-3.5" aria-hidden />
+              <Icon className="size-3.5 text-signal" aria-hidden />
               {label}
             </span>
           ))}
