@@ -151,10 +151,17 @@ export function FooterSection() {
           <p className="font-mono text-[0.6rem] tracking-[0.1em] text-dim uppercase">
             © {year} {siteConfig.author}. All rights reserved.
           </p>
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <p className="font-mono text-[0.6rem] tracking-[0.1em] text-dim uppercase">
               Next.js · Tailwind CSS
             </p>
+            <Link
+              href="/admin"
+              aria-label="Owner login"
+              className="font-mono text-[0.6rem] tracking-[0.1em] text-dim uppercase transition-colors hover:text-signal"
+            >
+              PHME
+            </Link>
             <a
               href="#top"
               className="font-mono text-[0.6rem] tracking-[0.1em] text-soft uppercase transition-colors hover:text-signal"

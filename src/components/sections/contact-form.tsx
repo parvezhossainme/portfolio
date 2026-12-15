@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 
-const ENDPOINT = 'https://formspree.io/f/myzynpbr';
+const ENDPOINT = '/api/contact';
 
 type Status = 'idle' | 'sending' | 'success' | 'error';
 
@@ -22,16 +22,28 @@ export function ContactForm() {
     setMessage('');
 
     try {
-      const response = await fetch(form.action || ENDPOINT, {
+      const data = new FormData(form);
+      const response = await fetch(ENDPOINT, {
         method: 'POST',
-        body: new FormData(form),
-        headers: { Accept: 'application/json' },
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: String(data.get('name') ?? ''),
+          email: String(data.get('email') ?? ''),
+          message: String(data.get('message') ?? ''),
+          _gotcha: String(data.get('_gotcha') ?? ''),
+        }),
       });
 
       if (response.ok) {
         form.reset();
         setStatus('success');
         setMessage('Message sent. Thanks — I will reply within 1–3 days.');
+      } else if (response.status === 429) {
+        setStatus('error');
+        setMessage('Too many messages. Please try again later or email me directly.');
       } else {
         setStatus('error');
         setMessage('Something went wrong. Please email me directly instead.');
@@ -45,12 +57,7 @@ export function ContactForm() {
   const sending = status === 'sending';
 
   return (
-    <form
-      action={ENDPOINT}
-      method="POST"
-      onSubmit={handleSubmit}
-      className="space-y-5"
-    >
+    <form onSubmit={handleSubmit} className="space-y-5">
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
           <Label htmlFor="contact-name">Name</Label>
@@ -60,6 +67,7 @@ export function ContactForm() {
             type="text"
             autoComplete="name"
             placeholder="Your full name"
+            maxLength={100}
             required
             disabled={sending}
           />
@@ -73,6 +81,7 @@ export function ContactForm() {
             type="email"
             autoComplete="email"
             placeholder="you@example.com"
+            maxLength={254}
             required
             disabled={sending}
           />
@@ -86,16 +95,12 @@ export function ContactForm() {
           name="message"
           rows={6}
           placeholder="Tell me about the project, role, or idea."
+          maxLength={5000}
           required
           disabled={sending}
         />
       </div>
 
-      <input
-        type="hidden"
-        name="_subject"
-        value="New message from parvezhossainme.com"
-      />
       <input
         type="text"
         name="_gotcha"
