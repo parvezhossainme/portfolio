@@ -1,5 +1,3 @@
-"use client";
-
 import { Code2, Github, RefreshCw } from 'lucide-react';
 
 import { PageHeader } from './page-header';

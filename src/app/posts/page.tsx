@@ -14,14 +14,14 @@ export const metadata: Metadata = buildMetadata({
 
 export default function PostsPage() {
   return (
-    <main className="container-editorial pt-20 pb-20 sm:pt-24 md:pb-28">
+    <div className="container-editorial pt-20 pb-20 sm:pt-24 md:pb-28">
       <PostsHeader />
       <div className="mt-10">
         <Suspense fallback={<PostsLoading />}>
           <PostsGrid />
         </Suspense>
       </div>
-    </main>
+    </div>
   );
 }
 

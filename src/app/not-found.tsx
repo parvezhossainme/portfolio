@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 
 export default function NotFound() {
   return (
-    <main className="container-editorial flex min-h-[70vh] flex-col justify-center py-24">
+    <div className="container-editorial flex min-h-[70vh] flex-col justify-center py-24">
       <p className="eyebrow">
         <span className="text-foreground">404</span>
         <span className="mx-2 text-border">/</span>
@@ -24,6 +24,6 @@ export default function NotFound() {
           <Link href="/#projects">View projects</Link>
         </Button>
       </div>
-    </main>
+    </div>
   );
 }

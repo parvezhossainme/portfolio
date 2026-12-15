@@ -89,7 +89,7 @@ export const siteConfig: SiteConfig = {
 
   theme: {
     default: 'light',
-    allowSystem: true,
+    allowSystem: false,
   },
 
   links: {

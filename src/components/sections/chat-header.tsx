@@ -1,5 +1,3 @@
-"use client";
-
 import { Github, Lock, MessageCircle } from 'lucide-react';
 
 import { PageHeader } from './page-header';

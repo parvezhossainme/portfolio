@@ -15,7 +15,7 @@ export const metadata: Metadata = buildMetadata({
 
 export default function ContactPage() {
   return (
-    <main className="container-editorial pt-20 pb-20 sm:pt-24 md:pb-28">
+    <div className="container-editorial pt-20 pb-20 sm:pt-24 md:pb-28">
       <PageHeader
         badge="Contact"
         icon={Mail}
@@ -31,6 +31,6 @@ export default function ContactPage() {
       <div className="mt-10 max-w-3xl">
         <ContactCard />
       </div>
-    </main>
+    </div>
   );
 }

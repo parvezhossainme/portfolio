@@ -27,7 +27,7 @@ const contact = [
 
 export default function ResumePage() {
   return (
-    <main className="container-editorial max-w-4xl pt-20 pb-20 sm:pt-24 md:pb-28">
+    <div className="container-editorial max-w-4xl pt-20 pb-20 sm:pt-24 md:pb-28">
       <div className="no-print mb-8 flex items-center justify-between gap-4">
         <Link
           href="/"
@@ -200,6 +200,6 @@ export default function ResumePage() {
       <p className="no-print mt-10 font-mono text-[0.6rem] tracking-[0.12em] text-muted-foreground uppercase">
         {availability.status} · {availability.responseTime}
       </p>
-    </main>
+    </div>
   );
 }

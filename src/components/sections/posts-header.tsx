@@ -1,5 +1,3 @@
-"use client";
-
 import { BookOpen, PenTool, Rss } from 'lucide-react';
 
 import { PageHeader } from './page-header';

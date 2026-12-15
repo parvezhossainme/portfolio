@@ -17,7 +17,7 @@ export default function Error({
   }, [error]);
 
   return (
-    <main className="container-editorial flex min-h-[70vh] flex-col justify-center py-24">
+    <div className="container-editorial flex min-h-[70vh] flex-col justify-center py-24">
       <p className="eyebrow">
         <span className="text-foreground">Error</span>
         <span className="mx-2 text-border">/</span>
@@ -43,6 +43,6 @@ export default function Error({
           <Link href="/">Return home</Link>
         </Button>
       </div>
-    </main>
+    </div>
   );
 }

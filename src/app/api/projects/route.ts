@@ -62,11 +62,17 @@ export async function GET() {
     const publicRepos = repos
       .filter((repo) => !repo.private)
       .sort((a, b) => {
-        const aScore =
-          a.stargazers_count + new Date(a.updated_at).getTime() / 1_000_000;
-        const bScore =
-          b.stargazers_count + new Date(b.updated_at).getTime() / 1_000_000;
-        return bScore - aScore;
+        // Surface documented, first-party work before unexplained forks and
+        // scratch repositories, then fall back to recency.
+        if (Boolean(a.description) !== Boolean(b.description)) {
+          return a.description ? -1 : 1;
+        }
+        if (a.fork !== b.fork) {
+          return a.fork ? 1 : -1;
+        }
+        return (
+          new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime()
+        );
       });
 
     return NextResponse.json(publicRepos, {

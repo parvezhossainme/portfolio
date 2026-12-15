@@ -14,14 +14,14 @@ export const metadata: Metadata = buildMetadata({
 
 export default function ProjectsPage() {
   return (
-    <main className="container-editorial pt-20 pb-20 sm:pt-24 md:pb-28">
+    <div className="container-editorial pt-20 pb-20 sm:pt-24 md:pb-28">
       <ProjectsHeader />
       <div className="mt-10">
         <Suspense fallback={<ProjectsLoading />}>
           <ProjectsGrid />
         </Suspense>
       </div>
-    </main>
+    </div>
   );
 }
 
