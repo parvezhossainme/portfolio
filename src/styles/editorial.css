@@ -64,9 +64,40 @@
     display: none !important;
   }
 
-  header,
-  footer {
+  .site-header,
+  .site-footer {
     display: none !important;
+  }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  .cv-shell {
+    min-height: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .cv-sheet {
+    width: 210mm !important;
+    max-width: none !important;
+    min-height: 297mm !important;
+    margin: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .cv-sheet a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+
+  .cv-section {
+    break-inside: avoid;
   }
 
   html:root:root {

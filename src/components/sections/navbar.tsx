@@ -29,7 +29,9 @@ const socialIcons: Record<string, LucideIcon> = {
   mail: Mail,
 };
 
-const navItems = siteConfig.navigation.filter((item) => item.href !== '/resume');
+const navItems = siteConfig.navigation.filter(
+  (item) => item.href !== '/resume' && item.href !== '/#contact'
+);
 
 const iconLinks = [
   ...siteConfig.social
@@ -107,7 +109,7 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-background/85 backdrop-blur-md">
+    <header className="site-header sticky top-0 z-50 bg-background/85 backdrop-blur-md">
       <div className="container-editorial flex h-[4.5rem] items-center justify-between gap-3 md:h-20">
         <Link
           href="/"

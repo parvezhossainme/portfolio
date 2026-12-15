@@ -1,15 +1,11 @@
 import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
 import Link from 'next/link';
+import { Source_Serif_4 } from 'next/font/google';
 
-import { ResumePrintButton } from '@/components/sections/resume-print-button';
-import {
-  availability,
-  education,
-  experience,
-  resumeMeta,
-  skillGroups,
-} from '@/config/content.config';
-import { projects } from '@/config/projects.config';
+import { ResumeDownloadButton } from '@/components/sections/resume-download-button';
+import { cv } from '@/config/cv.config';
+import { resumeMeta } from '@/config/content.config';
 import { buildMetadata, siteConfig } from '@/config/site.config';
 
 export const metadata: Metadata = buildMetadata({
@@ -18,189 +14,180 @@ export const metadata: Metadata = buildMetadata({
   alternates: { canonical: `${siteConfig.links.website}/resume` },
 });
 
-const contact = [
-  { label: 'Email', value: 'parvezhossainme@gmail.com', href: siteConfig.links.email },
-  { label: 'GitHub', value: 'github.com/parvezhossainme', href: siteConfig.links.github },
-  { label: 'LinkedIn', value: 'linkedin.com/in/parvezhossain', href: siteConfig.links.linkedin },
-  { label: 'Website', value: 'parvezhossainme.com', href: siteConfig.links.website },
-];
+const cvSerif = Source_Serif_4({
+  subsets: ['latin'],
+  weight: ['400', '600', '700'],
+  style: ['normal', 'italic'],
+  display: 'swap',
+});
+
+function Separator() {
+  return (
+    <span aria-hidden className="mx-1.5 text-[#8a8a8a]">
+      |
+    </span>
+  );
+}
+
+function CvSection({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="cv-section mt-4">
+      <h2 className="border-b border-[#1a1a1a] pb-1 text-[15.5px] leading-tight font-semibold text-[#111]">
+        {title}
+      </h2>
+      <div className="mt-1.5 text-[11.2px] leading-[1.45] text-[#222]">{children}</div>
+    </section>
+  );
+}
 
 export default function ResumePage() {
   return (
-    <div className="container-editorial max-w-4xl pt-20 pb-20 sm:pt-24 md:pb-28">
-      <div className="no-print mb-8 flex items-center justify-between gap-4">
+    <div className="cv-shell min-h-screen bg-background px-4 py-8 sm:px-6 sm:py-12">
+      <div className="no-print mx-auto mb-6 flex max-w-[794px] flex-wrap items-center justify-between gap-4">
         <Link
           href="/"
-          className="font-mono text-[0.62rem] tracking-[0.16em] text-dim uppercase transition-colors hover:text-foreground"
+          className="font-mono text-[0.65rem] tracking-[0.16em] text-dim uppercase transition-colors hover:text-foreground"
         >
           ← Back to portfolio
         </Link>
-        <ResumePrintButton />
+        <ResumeDownloadButton />
       </div>
 
-      <header className="border-b border-border pb-8">
-        <p className="flex items-center gap-2 font-mono text-[0.6rem] tracking-[0.2em] uppercase">
-          <span className="text-signal" aria-hidden>
-            {'//'}
-          </span>
-          <span className="text-soft">{resumeMeta.headline}</span>
-        </p>
-        <h1 className="mt-5 font-display text-4xl leading-none font-bold tracking-[-0.04em] uppercase sm:text-5xl">
-          MD Parvez Hossain<span className="text-signal">_</span>
-        </h1>
-        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-dim sm:text-base">
-          {resumeMeta.summary}
-        </p>
-
-        <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
-          {contact.map((item) => (
-            <li key={item.label}>
-              <a
-                href={item.href}
-                {...(item.href.startsWith('http')
-                  ? { target: '_blank', rel: 'noopener noreferrer' }
-                  : {})}
-                className="font-mono text-[0.62rem] tracking-[0.1em] text-dim uppercase transition-colors hover:text-foreground"
-              >
-                {item.value}
-              </a>
-            </li>
-          ))}
-          <li className="font-mono text-[0.62rem] tracking-[0.1em] text-dim uppercase">
-            {availability.location}
-          </li>
-        </ul>
-      </header>
-
-      <section className="mt-10">
-        <h2 className="flex items-center gap-2 font-mono text-[0.62rem] tracking-[0.2em] text-dim uppercase before:text-signal before:content-['//']">
-          Education
-        </h2>
-        <ol className="mt-4 border-t border-border">
-          {education.map((item) => (
-            <li
-              key={`${item.program}-${item.institution}`}
-              className="grid gap-2 border-b border-border py-5 sm:grid-cols-12 sm:gap-6"
-            >
-              <div className="sm:col-span-3">
-                <p className="font-mono text-[0.6rem] tracking-[0.12em] text-dim uppercase">
-                  {item.period}
-                </p>
-              </div>
-              <div className="sm:col-span-7">
-                <h3 className="text-base font-semibold tracking-tight">
-                  {item.program}
-                </h3>
-                <p className="mt-1 text-sm text-dim">
-                  {item.institution}
-                  {item.detail ? ` · ${item.detail}` : ''}
-                </p>
-              </div>
-              <div className="sm:col-span-2 sm:text-right">
-                <p className="font-mono text-[0.6rem] tracking-[0.1em] uppercase">
-                  {item.result}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="flex items-center gap-2 font-mono text-[0.62rem] tracking-[0.2em] text-dim uppercase before:text-signal before:content-['//']">
-          Selected Projects
-        </h2>
-        <ol className="mt-4 border-t border-border">
-          {projects.map((project) => (
-            <li key={project.slug} className="border-b border-border py-5">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="text-base font-semibold tracking-tight">
-                  {project.title}
-                  <span className="ml-2 font-mono text-[0.58rem] font-normal tracking-[0.12em] text-dim uppercase">
-                    {project.kicker}
-                  </span>
-                </h3>
+      <article
+        className={`${cvSerif.className} cv-sheet mx-auto w-full max-w-[794px] min-h-[1123px] border border-white/10 bg-white text-[#1c1c1c] shadow-[0_24px_80px_rgba(0,0,0,0.55)]`}
+      >
+        <div className="px-6 py-8 sm:px-12 sm:py-9">
+          <header className="border-b border-[#1a1a1a] pb-2.5">
+            <h1 className="text-[28px] leading-none font-bold tracking-[0.005em] text-[#111] uppercase">
+              {cv.name}
+            </h1>
+            <p className="mt-1.5 text-[12px] leading-snug text-[#333]">
+              {cv.headline}
+            </p>
+            <div className="mt-1.5 space-y-0.5 text-[11px] leading-relaxed text-[#222]">
+              <p>
+                {cv.location}
+                <Separator />
+                <a href={`tel:${cv.phone}`} className="hover:underline">
+                  {cv.phone}
+                </a>
+                <Separator />
+                <a href={`mailto:${cv.email}`} className="hover:underline">
+                  {cv.email}
+                </a>
+              </p>
+              <p>
+                <a href={`mailto:${cv.academicEmail}`} className="hover:underline">
+                  {cv.academicEmail}
+                </a>
+                <Separator />
                 <a
-                  href={project.repo}
+                  href={cv.github.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono text-[0.58rem] tracking-[0.1em] text-dim uppercase underline underline-offset-4 transition-colors hover:text-foreground"
+                  className="hover:underline"
                 >
-                  Repository
+                  {cv.github.label}
                 </a>
-              </div>
-              <p className="mt-2 text-sm leading-relaxed text-dim">
-                {project.description}
+                <Separator />
+                <a
+                  href={cv.portfolio.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:underline"
+                >
+                  {cv.portfolio.label}
+                </a>
               </p>
-              <p className="mt-2 font-mono text-[0.58rem] tracking-[0.1em] text-dim uppercase">
-                {project.stack.join(' · ')}
-              </p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="flex items-center gap-2 font-mono text-[0.62rem] tracking-[0.2em] text-dim uppercase before:text-signal before:content-['//']">
-          Experience
-        </h2>
-        <ol className="mt-4 border-t border-border">
-          {experience.map((item) => (
-            <li key={`${item.role}-${item.company}`} className="border-b border-border py-5">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="text-base font-semibold tracking-tight">
-                  {item.role}
-                  <span className="ml-2 font-mono text-[0.58rem] font-normal tracking-[0.12em] text-dim uppercase">
-                    {item.company}
-                  </span>
-                </h3>
-                <p className="font-mono text-[0.6rem] tracking-[0.1em] text-dim uppercase">
-                  {item.period}
-                </p>
-              </div>
-              <p className="mt-2 text-sm leading-relaxed text-dim">
-                {item.summary}
-              </p>
-              <ul className="mt-2 space-y-1">
-                {item.highlights.map((highlight) => (
-                  <li
-                    key={highlight}
-                    className="flex gap-2 text-sm leading-relaxed text-dim"
-                  >
-                    <span aria-hidden>—</span>
-                    <span>{highlight}</span>
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="flex items-center gap-2 font-mono text-[0.62rem] tracking-[0.2em] text-dim uppercase before:text-signal before:content-['//']">
-          Technical Skills
-        </h2>
-        <dl className="mt-4 border-t border-border">
-          {skillGroups.map((group) => (
-            <div
-              key={group.category}
-              className="grid gap-1 border-b border-border py-3 sm:grid-cols-12 sm:gap-6"
-            >
-              <dt className="font-mono text-[0.6rem] tracking-[0.12em] text-foreground uppercase sm:col-span-3">
-                {group.category}
-              </dt>
-              <dd className="text-sm leading-relaxed text-dim sm:col-span-9">
-                {group.skills.join(' · ')}
-              </dd>
             </div>
-          ))}
-        </dl>
-      </section>
+          </header>
 
-      <p className="no-print mt-10 font-mono text-[0.6rem] tracking-[0.12em] text-dim uppercase">
-        {availability.status} · {availability.responseTime}
-      </p>
+          <CvSection title="Academic Profile">
+            <p>{cv.profile}</p>
+          </CvSection>
+
+          <CvSection title="Education">
+            <div className="space-y-2">
+              {cv.education.map((item) => (
+                <div key={item.institution}>
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+                    <h3 className="text-[12.2px] font-bold text-[#111]">
+                      {item.institution}
+                    </h3>
+                    <span className="text-[11.3px] text-[#333]">{item.period}</span>
+                  </div>
+                  <p className="mt-0.5">{item.detail}</p>
+                </div>
+              ))}
+            </div>
+          </CvSection>
+
+          <CvSection title="Relevant Academic Coursework">
+            <div className="space-y-1">
+              {cv.coursework.map((group) => (
+                <p key={group.label}>
+                  <strong className="font-semibold text-[#111]">{group.label}:</strong>{' '}
+                  {group.text}
+                </p>
+              ))}
+            </div>
+          </CvSection>
+
+          <CvSection title="Teaching Interests">
+            <div className="space-y-1">
+              {cv.teaching.map((group) => (
+                <p key={group.label}>
+                  <strong className="font-semibold text-[#111]">{group.label}:</strong>{' '}
+                  {group.text}
+                </p>
+              ))}
+            </div>
+          </CvSection>
+
+          <CvSection title="Selected Academic Projects">
+            <div className="space-y-2">
+              {cv.projects.map((project) => (
+                <div key={project.title}>
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+                    <h3 className="text-[12.2px] font-bold text-[#111]">
+                      {project.title}
+                    </h3>
+                    <span className="text-[10.8px] text-[#555] italic">
+                      {project.meta}
+                    </span>
+                  </div>
+                  <ul className="mt-1 list-disc space-y-0.5 pl-4">
+                    {project.bullets.map((bullet) => (
+                      <li key={bullet} className="pl-0.5">
+                        {bullet}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </CvSection>
+
+          <CvSection title="Technical Skills">
+            <div className="space-y-0.5">
+              {cv.skills.map((group) => (
+                <p key={group.label}>
+                  <strong className="font-semibold text-[#111]">{group.label}:</strong>{' '}
+                  {group.text}
+                </p>
+              ))}
+            </div>
+          </CvSection>
+
+          <CvSection title="Research Interests">
+            <p>{cv.research}</p>
+            <p className="mt-1.5">
+              <strong className="font-semibold text-[#111]">Languages:</strong>{' '}
+              {cv.languages}
+            </p>
+          </CvSection>
+        </div>
+      </article>
     </div>
   );
 }

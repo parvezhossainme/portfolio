@@ -328,6 +328,12 @@ html.light {
     box-shadow: 6px 6px 0 rgba(255, 61, 0, 0.45);
   }
 
+  .cv-sheet h1,
+  .cv-sheet h2,
+  .cv-sheet h3 {
+    font-family: inherit;
+  }
+
   .icon-btn {
     @apply inline-flex size-11 shrink-0 items-center justify-center border border-border text-foreground transition-colors duration-200 hover:border-signal hover:bg-signal hover:text-signal-foreground;
   }

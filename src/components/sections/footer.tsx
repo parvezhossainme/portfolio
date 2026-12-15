@@ -81,7 +81,7 @@ export function FooterSection() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-border">
+    <footer className="site-footer border-t border-border">
       <div className="container-editorial py-14 md:py-16">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
