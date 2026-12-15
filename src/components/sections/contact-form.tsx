@@ -41,9 +41,18 @@ export function ContactForm() {
         form.reset();
         setStatus('success');
         setMessage('Message sent. Thanks — I will reply within 1–3 days.');
+      } else if (response.status === 400) {
+        setStatus('error');
+        setMessage('Please check your name, email, and message, then try again.');
+      } else if (response.status === 403) {
+        setStatus('error');
+        setMessage('The request was blocked. Please email me directly instead.');
       } else if (response.status === 429) {
         setStatus('error');
         setMessage('Too many messages. Please try again later or email me directly.');
+      } else if (response.status >= 500) {
+        setStatus('error');
+        setMessage('The message could not be saved. Please email me directly instead.');
       } else {
         setStatus('error');
         setMessage('Something went wrong. Please email me directly instead.');

@@ -95,14 +95,14 @@ export const siteConfig: SiteConfig = {
   links: {
     website: 'https://parvezhossainme.com',
     github: 'https://github.com/parvezhossainme',
-    linkedin: 'https://www.linkedin.com/in/parvezhossain/',
+    linkedin: 'https://www.linkedin.com/in/parvezhossainme/',
     tips: 'https://pay.parvezdev.com',
     email: 'mailto:parvezhossainme@gmail.com',
   },
 
   social: [
     { label: 'GitHub', url: 'https://github.com/parvezhossainme', icon: 'github' },
-    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/parvezhossain/', icon: 'linkedin' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/parvezhossainme/', icon: 'linkedin' },
     { label: 'Website', url: 'https://parvezhossainme.com', icon: 'globe' },
     { label: 'Email', url: 'mailto:parvezhossainme@gmail.com', icon: 'mail' },
   ],

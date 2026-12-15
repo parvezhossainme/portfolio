@@ -20,7 +20,7 @@ const details = [
   },
   {
     label: 'LinkedIn',
-    value: 'linkedin.com/in/parvezhossain',
+    value: 'linkedin.com/in/parvezhossainme',
     href: siteConfig.links.linkedin,
     external: true,
   },

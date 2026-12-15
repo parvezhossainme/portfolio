@@ -27,11 +27,21 @@ test("rejects malformed emails", () => {
   assert.equal(result.ok, false);
 });
 
-test("rejects short messages", () => {
+test("accepts short messages", () => {
   const result = parseContactSubmission({
     name: "Ada Lovelace",
     email: "ada@example.com",
     message: "Hi",
+  });
+
+  assert.equal(result.ok, true);
+});
+
+test("rejects empty messages", () => {
+  const result = parseContactSubmission({
+    name: "Ada Lovelace",
+    email: "ada@example.com",
+    message: "   ",
   });
 
   assert.equal(result.ok, false);

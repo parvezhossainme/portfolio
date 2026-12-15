@@ -27,7 +27,7 @@ export function parseContactSubmission(input: unknown): ContactParseResult {
   const message =
     typeof record.message === "string" ? record.message.trim() : "";
 
-  if (name.length < 2 || name.length > 100 || /[\r\n]/.test(name)) {
+  if (name.length < 1 || name.length > 100 || /[\r\n]/.test(name)) {
     return { ok: false, reason: "invalid" };
   }
 
@@ -35,7 +35,7 @@ export function parseContactSubmission(input: unknown): ContactParseResult {
     return { ok: false, reason: "invalid" };
   }
 
-  if (message.length < 10 || message.length > 5_000) {
+  if (message.length < 1 || message.length > 5_000) {
     return { ok: false, reason: "invalid" };
   }
 

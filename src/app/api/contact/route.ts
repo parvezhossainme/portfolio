@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
 
-const RATE_LIMIT = 5;
+const RATE_LIMIT = 10;
 const RATE_WINDOW_MS = 10 * 60_000;
 const attempts = new Map<string, number[]>();
 
@@ -46,8 +46,21 @@ function isRateLimited(key: string) {
 
 export async function POST(req: NextRequest) {
   const origin = req.headers.get("origin");
-  if (origin && origin !== req.nextUrl.origin) {
-    return json({ error: "Forbidden" }, { status: 403 });
+
+  // Compare hosts rather than full origins so custom domains and proxies
+  // do not turn legitimate same-site submissions into 403s.
+  if (origin) {
+    const forwardedHost =
+      req.headers.get("x-forwarded-host")?.split(",")[0]?.trim() ||
+      req.headers.get("host");
+
+    try {
+      if (forwardedHost && new URL(origin).host !== forwardedHost) {
+        return json({ error: "Forbidden" }, { status: 403 });
+      }
+    } catch {
+      return json({ error: "Forbidden" }, { status: 403 });
+    }
   }
 
   const contentLength = Number(req.headers.get("content-length") ?? 0);
