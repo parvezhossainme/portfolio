@@ -243,7 +243,63 @@ body::after {
   }
 }
 
-/* --- Reduced motion ----------------------------------------------------- */
+/* --- Print (resume page) ------------------------------------------------ */
+@media print {
+  body::after,
+  .cyber-grid,
+  .cyber-grid-fade,
+  .no-print {
+    display: none !important;
+  }
+
+  header,
+  footer {
+    display: none !important;
+  }
+
+  /* Re-token to a plain, ink-friendly palette — everything is token-driven */
+  :root,
+  .dark {
+    --background: #ffffff;
+    --foreground: #111111;
+    --card: #ffffff;
+    --card-foreground: #111111;
+    --popover: #ffffff;
+    --popover-foreground: #111111;
+    --primary: #111111;
+    --primary-foreground: #ffffff;
+    --secondary: #f2f2f2;
+    --secondary-foreground: #111111;
+    --muted: #f2f2f2;
+    --muted-foreground: #444444;
+    --accent: #f2f2f2;
+    --accent-foreground: #111111;
+    --border: #bbbbbb;
+    --neon: #111111;
+    --neon-secondary: #111111;
+    --neon-tertiary: #111111;
+  }
+
+  * {
+    box-shadow: none !important;
+    filter: none !important;
+    text-shadow: none !important;
+  }
+
+  .cyber-chamfer,
+  .cyber-chamfer-sm {
+    clip-path: none !important;
+  }
+
+  .cyber-edge::before {
+    display: none !important;
+  }
+
+  main {
+    padding-top: 0 !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   body::after {
     display: none;

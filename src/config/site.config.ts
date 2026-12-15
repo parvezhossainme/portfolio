@@ -29,7 +29,7 @@ export interface SiteConfig {
 
   about: string;
   keywords: string[];
-  ogImage: string;
+  ogImage?: string;
   twitterHandle: string;
   author: string;
   author_img:string;
@@ -84,7 +84,7 @@ export const siteConfig: SiteConfig = {
     'Machine Learning',
     'AI'
   ],
-  ogImage: '/og.png',
+  ogImage: undefined,
   twitterHandle: '@parvezhossain',
 
   theme: {
@@ -109,6 +109,7 @@ export const siteConfig: SiteConfig = {
     { label: 'About', href: '/about' },
     { label: 'Projects', href: '/projects' },
     { label: 'Posts', href: '/posts' },
+    { label: 'Resume', href: '/resume' },
     { label: 'Chat', href: '/chat' },
     { label: 'Contact', href: '/contact' }
   ],
@@ -167,7 +168,6 @@ export const siteConfig: SiteConfig = {
       'AI'
     ],
     canonical: 'https://parvezdev.com',
-    image: '/og.png',
     imageAlt: "Parvez Hossain - Full Stack Developer",
     locale: 'en-US',
     type: 'website',
@@ -187,23 +187,26 @@ export function buildMetadata(overrides: Partial<Metadata> = {}): Metadata {
     keywords: seo.keywords,
     authors: [{ name: siteConfig.author, url: siteConfig.links.website }],
     metadataBase: new URL(`https://${domain}`),
-    alternates: { canonical: seo.canonical ?? `https://${domain}` },
+    alternates: {
+      canonical: seo.canonical ?? `https://${domain}`,
+      types: { 'application/rss+xml': '/rss.xml' },
+    },
     openGraph: {
       title: seo.title,
       description: seo.description,
       url: seo.canonical ?? `https://${domain}`,
       siteName,
-      images: seo.image ? [seo.image] : [],
       type: seo.type ?? 'website',
       locale: seo.locale,
+      ...(seo.image ? { images: [seo.image] } : {}),
     },
     twitter: {
       card: seo.twitterCard ?? 'summary_large_image',
       title: seo.title,
       description: seo.description,
-      images: seo.image ? [seo.image] : [],
       site: siteConfig.twitterHandle,
       creator: siteConfig.twitterHandle,
+      ...(seo.image ? { images: [seo.image] } : {}),
     },
     other: {
       robots: seo.robots,

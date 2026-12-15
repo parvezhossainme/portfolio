@@ -4,7 +4,7 @@ import * as React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, useScroll, useMotionValueEvent } from 'motion/react';
-import { Menu, X, Github, Linkedin, Globe, Coffee, Wrench, Keyboard, Link2, ChevronDown, ExternalLink, FileText, Share2, NotebookPen } from 'lucide-react';
+import { Menu, X, Github, Linkedin, Globe, Coffee, Wrench, Keyboard, Link2, ChevronDown, ExternalLink, FileText, Share2, NotebookPen, Search } from 'lucide-react';
 
 import { siteConfig } from '@/config/site.config';
 import { cn } from '@/lib/utils';
@@ -21,6 +21,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { ThemeToggle } from './theme-toggle';
+import { OPEN_COMMAND_PALETTE_EVENT } from './command-palette';
 
 const iconMap = {
   github: Github,
@@ -189,6 +190,18 @@ export function Navbar() {
 
         {/* Actions */}
         <div className="flex items-center space-x-2">
+          {/* Command palette trigger */}
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event(OPEN_COMMAND_PALETTE_EVENT))}
+            aria-label="Open command palette"
+            className="cyber-chamfer-sm cyber-edge [--chamfer-edge:var(--border)] hidden items-center gap-2 border-0 bg-background/60 px-2.5 py-1.5 font-mono text-xs text-muted-foreground transition-colors hover:text-primary hover:[--chamfer-edge:var(--neon)] sm:flex"
+          >
+            <Search className="h-3.5 w-3.5" />
+            <span className="tracking-wider uppercase">Search</span>
+            <kbd className="rounded-sm border border-border px-1 text-[0.6rem]">⌘K</kbd>
+          </button>
+
           {/* Theme Toggle */}
           <ThemeToggle />
 

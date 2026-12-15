@@ -6,3 +6,4 @@
 - Likes bold, non-generic, high-contrast aesthetics: dark "void" backgrounds, neon accent colors, monospace/uppercase typography, chamfered/hard-edged corners, and glitch/scanline/glow effects. Dislikes generic boilerplate UI. Confidence: 0.55
 - Prefers to keep the existing light/dark theme toggle functional (with a deliberately designed light palette) rather than dropping to a dark-only theme, even for a dark-first design. Confidence: 0.5
 - On refactor/re-skin work, prefers scope limited to existing components/pages and declines to build out unrelated empty/placeholder sections unless explicitly asked. Confidence: 0.5
+- When the agent proposes a prioritized list of improvements/additions, tends to grant terse blanket approval ("do everything what needed") and expects the agent to execute the entire proposed scope autonomously end-to-end rather than confirming item by item. Confidence: 0.5

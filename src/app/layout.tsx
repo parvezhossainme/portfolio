@@ -5,6 +5,9 @@ import { ThemeProvider } from '@/components/theme-provider';
 import { Navbar } from '@/components/sections/navbar';
 import { buildMetadata } from '@/config/site.config';
 import { FooterSection } from '@/components/sections/footer';
+import { CommandPalette } from '@/components/sections/command-palette';
+import { StructuredData } from '@/components/structured-data';
+import { Analytics } from '@/components/analytics';
 
 const orbitron = Orbitron({
   variable: "--font-orbitron",
@@ -36,11 +39,13 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={`${orbitron.variable} ${jetbrainsMono.variable} ${shareTechMono.variable} antialiased min-h-screen bg-background text-foreground`}>
         <ThemeProvider>
+          <StructuredData />
           <Navbar />
           <main>{children}</main>
-                <FooterSection />
-
+          <FooterSection />
+          <CommandPalette />
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
